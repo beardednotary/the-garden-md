@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 import { CardGrid } from "@/components/CardGrid";
 import { SearchBox } from "@/components/SearchBox";
 import { SectionHeading } from "@/components/SectionHeading";
-import { calculators, symptoms, systems, tools } from "@/lib/content";
+import { calculators, publishedTools, symptoms, systems } from "@/lib/content";
 import { buildPageMetadata } from "@/lib/pageMetadata";
 
 export const metadata = buildPageMetadata({
@@ -76,16 +77,16 @@ export default function HomePage() {
         <div>
           <SectionHeading
             eyebrow="Watering and Irrigation"
-            title="Fix the setup, not just the symptom"
-            description="When the same problem keeps returning, these guides can help you improve watering, drainage, and overall garden setup."
+            title="Water beds and pots the right way"
+            description="If the same problem keeps coming back, the way you water may be the cause. These guides cover how much, how often, and what to do when you're away."
           />
           <CardGrid
             items={systems.map((entry) => ({
               href: `/systems/${entry.slug}`,
               title: entry.name,
               description: entry.summary,
-              meta: "System guide",
-              action: "Read system guide"
+              meta: "Watering guide",
+              action: "Read the guide"
             }))}
           />
         </div>
@@ -94,7 +95,7 @@ export default function HomePage() {
             Helpful Tools
           </h2>
           <ul className="mt-4 space-y-4">
-            {tools.slice(0, 4).map((tool) => (
+            {publishedTools.map((tool) => (
               <li key={tool.slug}>
                 <h3 className="font-serif text-2xl text-green-dark">
                   <Link href={`/tools/${tool.slug}`} className="underline-offset-4 hover:underline">
@@ -114,6 +115,7 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+          <AffiliateDisclosure />
         </aside>
       </section>
     </div>

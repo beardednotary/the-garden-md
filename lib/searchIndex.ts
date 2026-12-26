@@ -1,4 +1,9 @@
-import { calculators, causes, plants, solutions, symptoms, systems, tools } from "@/lib/content";
+import { calculators } from "@/data/calculators";
+import { plants } from "@/data/plants";
+import { searchTopics } from "@/data/searchTopics";
+import { symptoms } from "@/data/symptoms";
+import { systems } from "@/data/systems";
+import { tools } from "@/data/tools";
 import { contentHref } from "@/lib/mergedPages";
 
 export type SearchEntry = {
@@ -19,25 +24,17 @@ function buildIndex(): SearchEntry[] {
       keywords: [entry.name, ...entry.aliases, entry.description].join(" ").toLowerCase()
     });
   }
-  for (const entry of causes) {
+  for (const entry of searchTopics) {
     entries.push({
-      href: contentHref(`/causes/${entry.slug}`),
-      title: entry.name,
-      category: "Cause",
-      keywords: [entry.name, entry.description].join(" ").toLowerCase()
-    });
-  }
-  for (const entry of solutions) {
-    entries.push({
-      href: contentHref(`/solutions/${entry.slug}`),
-      title: entry.name,
-      category: "Solution",
-      keywords: [entry.name, entry.summary].join(" ").toLowerCase()
+      href: entry.href,
+      title: entry.title,
+      category: "Guide",
+      keywords: [entry.title, entry.keywords ?? ""].join(" ").toLowerCase()
     });
   }
   for (const entry of tools) {
     entries.push({
-      href: `/tools/${entry.slug}`,
+      href: contentHref(`/tools/${entry.slug}`),
       title: entry.name,
       category: "Tool",
       keywords: [entry.name, entry.featuredProduct, ...entry.useCases].join(" ").toLowerCase()
@@ -45,7 +42,7 @@ function buildIndex(): SearchEntry[] {
   }
   for (const entry of plants) {
     entries.push({
-      href: `/plants/${entry.slug}`,
+      href: `/plants#${entry.slug}`,
       title: entry.name,
       category: "Plant",
       keywords: [entry.name, entry.summary].join(" ").toLowerCase()
@@ -55,7 +52,7 @@ function buildIndex(): SearchEntry[] {
     entries.push({
       href: `/systems/${entry.slug}`,
       title: entry.name,
-      category: "System",
+      category: "Watering",
       keywords: [entry.name, entry.summary].join(" ").toLowerCase()
     });
   }

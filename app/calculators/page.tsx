@@ -25,10 +25,9 @@ export default function CalculatorsIndexPage() {
         description="Straight answers on quantities and timing before you buy materials or start seeds, without the guesswork."
       />
       <p className="max-w-3xl text-[15px] leading-7 text-muted">
-        Bags and cubic yards of soil, mulch, and compost are easy to over- or under-order by a lot when
-        you're estimating by eye. Frost dates and drip line lengths are easy to get wrong in the other
-        direction — not enough measurement, too much guessing. Each calculator here does one specific job
-        with real numbers, not a generic estimate.
+        It's easy to buy far too much soil, mulch, or compost when you guess by eye, or to come up short
+        and make a second trip. Enter your measurements and these will work it out. The planners cover
+        drip lines and when to start seeds.
       </p>
 
       <div className="mt-10">

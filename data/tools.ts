@@ -14,20 +14,18 @@ export const tools: ToolEntry[] = [
     category: "Testing",
     typicalPrice: "$15 to $40",
     useCases: ["Checking wet soil", "Comparing container moisture", "Avoiding repeat overwatering"],
-    worksFor: ["yellow-leaves", "wilting", "soil-staying-wet"],
-    avoidIf: ["You want a substitute for digging and touching the soil"],
+    worksFor: ["soil-staying-wet", "wilting", "yellow-leaves"],
+    avoidIf: ["Your pots are small enough to check with a finger"],
     features: ["Long enough probe", "Clear analog dial", "No required battery"],
     description:
-      "Useful for comparing moisture at different depths before watering again. It should supplement a physical soil check, not replace one.",
+      "How to use a soil moisture meter, why the readings can be wrong, and when your finger does the job just as well.",
     featuredProduct: "XLUX Plant Soil Moisture Meter (battery-free)",
     affiliateUrl: amazonProductUrl("B0H25GXM85"),
-    context:
-      "A moisture meter is most useful as a comparison tool, not as an absolute number. Push the probe down to where the roots actually are, several inches deep in a container and deeper still in a raised bed, since surface soil dries out long before the root zone does and a probe that only reaches an inch will read dry even when there's plenty of water below. Check a few spots and compare readings to each other over time rather than trusting one reading in isolation, and confirm what the meter says with an actual finger check before you water. Cheap or corroded probes can read wrong in either direction, so treat it as a second opinion, not the final word.",
-    sources: ["src-clemson-indoor-watering"],
+    sources: ["src-clemson-indoor-watering", "src-umn-watering-houseplants"],
     relatedContent: [
-      { href: "/diagnose/wilting", label: "Wilting" },
-      { href: "/diagnose/yellow-leaves", label: "Yellow leaves" },
-      { href: "/diagnose/soil-staying-wet#overwatering", label: "Overwatering" }
+      { href: "/diagnose/soil-staying-wet#overwatering", label: "How to fix an overwatered plant" },
+      { href: "/diagnose/wilting", label: "Why plants wilt" },
+      { href: "/systems/container-watering-system", label: "How to water potted plants" }
     ]
   },
   {
@@ -37,8 +35,8 @@ export const tools: ToolEntry[] = [
     category: "Irrigation",
     typicalPrice: "$25 to $60",
     useCases: ["Vacation watering", "Consistent bed irrigation", "Drip scheduling"],
-    worksFor: ["install-drip-irrigation", "wilting"],
-    avoidIf: ["You need zone-by-zone automation beyond a simple faucet setup"],
+    worksFor: ["wilting", "blossom-end-rot"],
+    avoidIf: ["Your beds need very different amounts of water. Look for a timer with several outlets"],
     features: ["Clear scheduling controls", "Manual override", "Reliable battery compartment"],
     description:
       "A basic timer helps keep watering consistent, especially for raised beds and containers that dry unevenly.",
@@ -52,13 +50,14 @@ export const tools: ToolEntry[] = [
     category: "Pruning",
     typicalPrice: "$20 to $55",
     useCases: ["Removing infected growth", "Thinning crowded plants", "Routine garden cleanup"],
-    worksFor: ["powdery-mildew", "improve-airflow"],
-    avoidIf: ["You need loppers for thick woody stems"],
-    features: ["Comfortable grip", "Replaceable blade", "Easy lock"],
+    worksFor: ["black-spot-on-leaves", "white-powder-on-leaves"],
+    avoidIf: ["You need to cut branches thicker than about an inch. Use loppers"],
+    features: ["Comfortable grip", "Replaceable blade you can sharpen", "Easy lock"],
     description:
-      "Clean cuts matter when you are removing diseased or crowded growth, especially on plants that need better airflow.",
+      "Bypass pruners cut like scissors, so they crush the stem less than anvil pruners. Use them for removing diseased leaves and thinning crowded plants.",
     featuredProduct: "Felco F-2 Classic Manual Hand Pruner",
-    affiliateUrl: amazonProductUrl("B00023RYS6")
+    affiliateUrl: amazonProductUrl("B00023RYS6"),
+    sources: ["src-umd-pruning-tools"]
   },
   {
     slug: "garden-netting",
@@ -67,7 +66,7 @@ export const tools: ToolEntry[] = [
     category: "Protection",
     typicalPrice: "$10 to $35",
     useCases: ["Keeping beetles and caterpillars off crops", "Covering young plants", "Bird protection"],
-    worksFor: ["holes-in-leaves", "protect-plants-with-netting"],
+    worksFor: ["holes-in-leaves"],
     avoidIf: ["The pests are already on the plant", "You need heavy-duty wildlife exclusion"],
     features: ["Fine insect mesh rather than wide bird netting", "Enough width to reach the ground on every side", "Reusable, UV-stabilized material"],
     description:
@@ -82,7 +81,7 @@ export const tools: ToolEntry[] = [
     category: "Bed prep",
     typicalPrice: "$20 to $80",
     useCases: ["Mixing soil", "Adjusting drainage", "Routine maintenance"],
-    worksFor: ["improve-soil-drainage", "mulch-a-garden-bed"],
+    worksFor: ["soil-staying-wet"],
     avoidIf: ["You only need one specific hand tool"],
     features: ["Sturdy handle", "Rust-resistant head", "Comfortable working height"],
     description:
@@ -93,54 +92,56 @@ export const tools: ToolEntry[] = [
   {
     slug: "soil-test-kits",
     name: "Soil test kits",
-    metaTitle: "Home Soil Test Kits: What to Look For",
+    metaTitle: "How to Test Garden Soil: Home Kit or Lab?",
     category: "Testing",
     typicalPrice: "$12 to $25",
     useCases: ["Checking pH before amending soil", "Confirming a nutrient deficiency", "Planning fertilizer use"],
-    worksFor: ["nitrogen-deficiency"],
-    avoidIf: ["You need lab-grade precision for a commercial planting"],
+    worksFor: ["yellow-leaves"],
+    avoidIf: ["You need exact numbers. Use a lab instead"],
     features: ["Separate pH and N-P-K tests", "Clear color-comparison chart", "Enough capsules for repeat testing"],
     description:
-      "A basic test kit helps confirm a nutrient or pH problem before you buy and apply fertilizer based on a guess.",
+      "How to take a proper soil sample, when a home kit is good enough, when to pay for a lab test, and what to do with the results.",
     featuredProduct: "Luster Leaf 1601 Rapitest Soil Test Kit",
-    affiliateUrl: amazonProductUrl("B00WIRPQLQ")
+    affiliateUrl: amazonProductUrl("B00WIRPQLQ"),
+    sources: ["src-umd-soil-testing", "src-umn-soil-testing", "src-uc-nutrients", "src-umd-nutrient-vegetables", "src-umd-fertilizer-salt"]
   },
   {
     slug: "neem-oil",
     name: "Neem oil",
-    metaTitle: "Neem Oil for Plants: When It Helps",
+    metaTitle: "How to Use Neem Oil on Plants Safely",
     category: "Pest & Disease",
     typicalPrice: "$12 to $20",
-    useCases: ["Treating powdery mildew", "Managing aphids and soft-bodied pests", "Routine organic prevention"],
-    worksFor: ["powdery-mildew", "aphids"],
-    avoidIf: ["You need an immediate knockdown for a heavy, active infestation"],
-    features: ["Concentrate you dilute yourself", "Labeled for edible plants", "Works as both fungicide and insecticide"],
+    useCases: ["Aphids, spider mites, and mild powdery mildew", "Getting an infection under control early"],
+    worksFor: ["curling-leaves", "white-powder-on-leaves", "stippled-or-webbed-leaves", "sticky-residue-or-cottony-spots"],
+    avoidIf: ["The plant is badly infested", "The pests are hidden inside curled leaves"],
+    features: ["A concentrate you mix yourself, or a ready-to-use spray for a few plants", "A label that lists your plant", "Labeled for edible plants if you grow vegetables"],
     description:
-      "Neem oil is a reasonable first treatment for mild powdery mildew or aphids once airflow and spacing are already addressed, not a substitute for them.",
+      "How to use neem oil without burning your plants. Which pests and diseases it works on, how to mix and test it, and when not to spray.",
     featuredProduct: "Bonide Captain Jack's Neem Oil, 16 oz Concentrate",
-    affiliateUrl: amazonProductUrl("B006QYSAPQ")
+    affiliateUrl: amazonProductUrl("B006QYSAPQ"),
+    sources: ["src-npic-neem", "src-uc-mildew-vegetables", "src-uc-aphids", "src-uc-spider-mites", "src-uc-mealybugs", "src-clemson-houseplant-insects", "src-clemson-rose-diseases"]
   },
   {
     slug: "drip-irrigation-kits",
     name: "Drip irrigation kits",
-    metaTitle: "Drip Irrigation Kits for Raised Beds",
+    metaTitle: "Drip Irrigation Kits: Choose, Install, and Run",
     category: "Irrigation",
     typicalPrice: "$30 to $60",
     useCases: ["Setting up a first drip system", "Fitting one raised bed", "Reducing wet-foliage disease risk"],
-    worksFor: ["install-drip-irrigation", "wilting"],
+    worksFor: ["wilting", "blossom-end-rot", "plants-not-producing-fruit"],
     avoidIf: ["You already have a multi-zone system and only need parts"],
     features: ["Includes tubing, emitters, and stakes", "Sized for a single bed", "Compatible with a standard hose timer"],
     description:
-      "A packaged kit is the easiest way to get a first drip system running correctly before you start buying parts separately.",
+      "How to choose a drip irrigation kit, install it in an afternoon, and set how long it should run for sandy or clay soil.",
     featuredProduct: "Rain Bird GARDENKIT Raised Bed Drip Irrigation Kit",
     affiliateUrl: amazonProductUrl("B0BCH7PYCD"),
     context:
-      "A drip kit's real value isn't saving water, it's consistency at the root zone. The swings between too dry and too wet that make finger-checking unreliable are exactly what a correctly set up kit removes. Fit matters more than price here: a kit sized for one raised bed on a single timer connection will outperform a larger, cheaper kit stretched across more emitters than its pressure can actually support. Budget an afternoon to get spacing and pressure right the first time, and check emitters periodically once it's running, since a clogged emitter is a far more common failure point than the tubing itself.",
+      "Drip puts water at the roots, slowly and evenly. Leaves stay dry, which helps prevent disease, and very little is lost to evaporation or runoff. The University of Maryland puts it at 90 to 95 percent of the water reaching the soil. A kit sized for your bed saves you from working out which parts fit together.",
     sources: ["src-clemson-drip", "src-umd-drip"],
     relatedContent: [
-      { href: "/systems/planning-a-garden-irrigation-system", label: "Planning a garden irrigation system" },
       { href: "/calculators/drip-irrigation-planner", label: "Drip irrigation planner" },
-      { href: "/causes/underwatering", label: "Underwatering" }
+      { href: "/systems/raised-bed-watering", label: "How to water a raised bed" },
+      { href: "/diagnose/wilting#underwatering", label: "How to water a plant that got too dry" }
     ]
   },
   {
@@ -150,11 +151,11 @@ export const tools: ToolEntry[] = [
     category: "Pest & Disease",
     typicalPrice: "$12 to $22",
     useCases: ["Treating black spot on roses", "Broad-spectrum fungal disease control", "Organic-approved fungicide use"],
-    worksFor: ["black-spot", "powdery-mildew"],
-    avoidIf: ["You have not confirmed the problem is fungal rather than a pest or nutrient issue"],
+    worksFor: ["black-spot-on-leaves"],
+    avoidIf: ["You haven't confirmed it's a fungus", "You want to clear spots that are already there"],
     features: ["Concentrate you dilute yourself", "OMRI-listed for organic gardening", "Labeled for roses, vegetables, and fruit trees"],
     description:
-      "Copper fungicide is labeled for a range of plant diseases. For roses, Clemson Extension suggests using it on dormant plants, and sanitation and airflow come before any spray.",
+      "Clemson Extension suggests using copper on dormant roses. Clean up fallen leaves and open up the plant before you reach for any spray.",
     featuredProduct: "Bonide Captain Jack Copper Fungicide, 16 oz Concentrate",
     affiliateUrl: amazonProductUrl("B0CVQR4FND")
   },
@@ -169,7 +170,7 @@ export const tools: ToolEntry[] = [
     avoidIf: ["Your plants already get several hours of direct sun where they sit"],
     features: ["Full-spectrum output", "Linkable fixtures for multiple trays", "Individual on/off switches"],
     description:
-      "A basic full-spectrum light fixed a few inches above seedlings does more to prevent legginess than any amount of fertilizer.",
+      "A basic white light hung close to seedlings prevents leggy growth. Look for a fixture that covers the whole tray.",
     featuredProduct: "Barrina T5 Grow Lights, 2ft 40W Full Spectrum, 4-Pack",
     affiliateUrl: amazonProductUrl("B0814LNBHH")
   },
@@ -180,11 +181,11 @@ export const tools: ToolEntry[] = [
     category: "Pest & Disease",
     typicalPrice: "$8 to $15",
     useCases: ["Monitoring and reducing fungus gnats", "Catching whiteflies and fruit flies", "Confirming a flying-pest problem before treating"],
-    worksFor: ["fungus-gnats"],
+    worksFor: ["small-flies-around-soil"],
     avoidIf: ["Your soil-dwelling pest problem doesn't involve flying adults"],
     features: ["Bright yellow color specifically attracts flying pests", "No odor or spray", "Doubles as a way to monitor whether a treatment is working"],
     description:
-      "Sticky traps catch adult fungus gnats and confirm how bad an infestation is, but they don't fix the overly wet soil that's usually the real cause.",
+      "Traps catch adult gnats and show how bad the problem is. They won't fix the damp soil the gnats breed in.",
     featuredProduct: "Kensizer 20-Pack Yellow Sticky Traps",
     affiliateUrl: amazonProductUrl("B07KRRJT5J")
   },
@@ -195,8 +196,8 @@ export const tools: ToolEntry[] = [
     category: "Propagation",
     typicalPrice: "$25 to $40",
     useCases: ["Raising humidity for tropical houseplants", "Countering dry indoor heating season air", "Preventing crispy leaf tips and edges"],
-    worksFor: ["low-humidity"],
-    avoidIf: ["Your plant's soil is already staying wet too long"],
+    worksFor: ["brown-leaf-tips-and-edges"],
+    avoidIf: ["Your plants are cacti or succulents", "The soil is staying wet, which is a watering problem"],
     features: ["Cool mist output", "Sized for a single room or plant grouping", "Quiet enough to run continuously"],
     description:
       "A small humidifier near a cluster of tropical houseplants is a more dependable way to raise humidity than misting.",

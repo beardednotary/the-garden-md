@@ -7,9 +7,10 @@ const footerGroups = [
     links: [
       ["/diagnose", "Diagnose"],
       ["/calculators", "Calculators"],
-      ["/systems", "Systems"],
       ["/tools", "Tools"],
-      ["/plants", "Plants"]
+      ["/plants", "Plants"],
+      ["/systems/raised-bed-watering", "Raised Bed Watering"],
+      ["/systems/container-watering-system", "Watering Pots and Houseplants"]
     ]
   },
   {

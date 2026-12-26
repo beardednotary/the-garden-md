@@ -390,5 +390,213 @@ export const sources: Source[] = [
     title: "Sooty Mold",
     updated: "September 2020",
     url: "https://ipm.ucanr.edu/home-and-landscape/sooty-mold/"
+  },
+  {
+    id: "src-umd-tomato-problems",
+    organization: "University of Maryland Extension",
+    title: "Key to Common Problems of Tomatoes",
+    updated: "June 2025",
+    url: "https://extension.umd.edu/resource/key-common-problems-tomatoes"
+  },
+  {
+    id: "src-umd-cucumber-problems",
+    organization: "University of Maryland Extension",
+    title: "Key to Common Problems of Cucumbers",
+    updated: "January 2024",
+    url: "https://extension.umd.edu/resource/key-common-problems-cucumbers"
+  },
+  {
+    id: "src-umd-squash-problems",
+    organization: "University of Maryland Extension",
+    title: "Key to Common Problems of Squash",
+    updated: "April 2023",
+    url: "https://extension.umd.edu/resource/key-common-problems-squash"
+  },
+  {
+    id: "src-umd-squash-growing",
+    organization: "University of Maryland Extension",
+    title: "Growing Summer Squash (Zucchini) in a Home Garden",
+    updated: "August 2024",
+    url: "https://extension.umd.edu/resource/growing-summer-squash-zucchini-home-garden"
+  },
+  {
+    id: "src-umd-peppers",
+    organization: "University of Maryland Extension",
+    title: "Growing Peppers in a Home Garden",
+    updated: "July 2024",
+    url: "https://extension.umd.edu/resource/growing-peppers-home-garden"
+  },
+  {
+    id: "src-umd-pollination",
+    organization: "University of Maryland Extension",
+    title: "Pollination Problems of Vegetables",
+    updated: "February 2023",
+    url: "https://extension.umd.edu/resource/pollination-problems-vegetables"
+  },
+  {
+    id: "src-umd-lighting-indoor",
+    organization: "University of Maryland Extension",
+    title: "Lighting for Indoor Plants",
+    updated: "March 2023",
+    url: "https://extension.umd.edu/resource/lighting-indoor-plants"
+  },
+  {
+    id: "src-umd-tree-nutrients",
+    organization: "University of Maryland Extension",
+    title: "Nutrient Deficiency of Trees and Shrubs",
+    updated: "July 2026",
+    url: "https://extension.umd.edu/resource/nutrient-deficiency-trees-and-shrubs"
+  },
+  {
+    id: "src-umd-pest-protection",
+    organization: "University of Maryland Extension",
+    title: "Vegetable Garden Weather and Pest Protection",
+    updated: "December 2026",
+    url: "https://extension.umd.edu/resource/vegetable-garden-weather-and-pest-protection"
+  },
+  {
+    id: "src-umd-containers",
+    organization: "University of Maryland Extension",
+    title: "Growing Vegetables in Containers and Salad Tables",
+    updated: "September 2026",
+    url: "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables"
+  },
+  {
+    id: "src-umd-pruning-tools",
+    organization: "University of Maryland Extension",
+    title: "Pruning Tools",
+    updated: "February 2023",
+    url: "https://extension.umd.edu/resource/pruning-tools"
+  },
+  {
+    id: "src-umn-watering-houseplants",
+    organization: "University of Minnesota Extension",
+    title: "Watering houseplants",
+    updated: "2026",
+    url: "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/watering-houseplants"
+  },
+  {
+    id: "src-umn-container-watering",
+    organization: "University of Minnesota Extension",
+    title: "Fertilizing and watering container plants",
+    updated: "2026",
+    url: "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+  },
+  {
+    id: "src-umn-raised-beds",
+    organization: "University of Minnesota Extension",
+    title: "Raised bed gardens",
+    updated: "2026",
+    url: "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/raised-bed-gardens"
+  },
+  {
+    id: "src-umn-succulents",
+    organization: "University of Minnesota Extension",
+    title: "Cacti and succulents",
+    updated: "2026",
+    url: "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/cacti-and-succulents"
+  },
+  {
+    id: "src-umn-squash-growing",
+    organization: "University of Minnesota Extension",
+    title: "Growing summer squash and zucchini",
+    updated: "2024",
+    url: "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-summer-squash-and-zucchini"
+  },
+  {
+    id: "src-umn-flea-beetles",
+    organization: "University of Minnesota Extension",
+    title: "Flea beetles",
+    updated: "2022",
+    url: "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/flea-beetles"
+  },
+  {
+    id: "src-umn-cole-caterpillars",
+    organization: "University of Minnesota Extension",
+    title: "Caterpillars on cole crops",
+    updated: "2022",
+    url: "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/caterpillars-on-cole-crops"
+  },
+  {
+    id: "src-clemson-powdery-mildew",
+    organization: "Clemson Cooperative Extension",
+    title: "Powdery Mildew on Landscape and Garden Plants",
+    updated: "February 2026",
+    url: "https://hgic.clemson.edu/factsheet/powdery-mildew/"
+  },
+  {
+    id: "src-clemson-pothos",
+    organization: "Clemson Cooperative Extension",
+    title: "How to Grow Pothos Indoors",
+    updated: "January 2026",
+    url: "https://hgic.clemson.edu/factsheet/how-to-grow-pothos-indoors-epipremnum-spp-care-cultivars-and-common-problems/"
+  },
+  {
+    id: "src-clemson-peace-lily",
+    organization: "Clemson Cooperative Extension",
+    title: "Peace Lily",
+    updated: "February 2022",
+    url: "https://hgic.clemson.edu/factsheet/peace-lily/"
+  },
+  {
+    id: "src-clemson-hydrangea",
+    organization: "Clemson Cooperative Extension",
+    title: "Hydrangea Care in South Carolina",
+    updated: "October 2025",
+    url: "https://hgic.clemson.edu/factsheet/hydrangea-care-in-south-carolina/"
+  },
+  {
+    id: "src-clemson-weeping-fig",
+    organization: "Clemson Cooperative Extension",
+    title: "Weeping Ficus",
+    updated: "February 2016",
+    url: "https://hgic.clemson.edu/factsheet/weeping-ficus/"
+  },
+  {
+    id: "src-clemson-beginner-houseplants",
+    organization: "Clemson Cooperative Extension",
+    title: "Exciting Houseplant Selections for Beginners",
+    updated: "July 2025",
+    url: "https://hgic.clemson.edu/exciting-houseplant-selections-for-beginners/"
+  },
+  {
+    id: "src-uc-roses",
+    organization: "University of California IPM",
+    title: "Roses: Diseases and Abiotic Disorders",
+    url: "https://ipm.ucanr.edu/home-and-landscape/roses-diseases-and-abiotic-disorders/"
+  },
+  {
+    id: "src-iowa-containers",
+    organization: "Iowa State University Extension",
+    title: "Care of Plants Growing in Containers",
+    updated: "June 2024",
+    url: "https://yardandgarden.extension.iastate.edu/how-to/care-plants-growing-containers"
+  },
+  {
+    id: "src-iowa-easy-houseplants",
+    organization: "Iowa State University Extension",
+    title: "Easy Low-Maintenance Houseplants",
+    updated: "December 2026",
+    url: "https://yardandgarden.extension.iastate.edu/how-to/easy-low-maintenance-houseplants"
+  },
+  {
+    id: "src-illinois-houseplant-care",
+    organization: "University of Illinois Extension",
+    title: "Houseplants: Care",
+    url: "https://extension.illinois.edu/houseplants/care"
+  },
+  {
+    id: "src-illinois-favorite-houseplants",
+    organization: "University of Illinois Extension",
+    title: "Horticulturists' Favorite Houseplants",
+    updated: "February 2021",
+    url: "https://extension.illinois.edu/blogs/flowers-fruits-and-frass/2021-02-19-horticulturists-favorite-houseplants"
+  },
+  {
+    id: "src-npic-neem",
+    organization: "National Pesticide Information Center",
+    title: "Neem Oil General Fact Sheet",
+    updated: "March 2012",
+    url: "http://npic.orst.edu/factsheets/neemgen.html"
   }
 ];

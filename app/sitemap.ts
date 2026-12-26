@@ -1,16 +1,13 @@
 import type { MetadataRoute } from "next";
 import { getLastModifiedDate } from "@/lib/lastModified";
-import { calculators, plants, publishedCauses, publishedSolutions, siteUrl, symptoms, systems, tools } from "@/lib/content";
+import { calculators, publishedTools, siteUrl, symptoms, systems } from "@/lib/content";
 
 const staticRoutes = [
   { path: "", file: "app/page.tsx" },
   { path: "/diagnose", file: "app/diagnose/page.tsx" },
-  { path: "/causes", file: "app/causes/page.tsx" },
-  { path: "/solutions", file: "app/solutions/page.tsx" },
   { path: "/calculators", file: "app/calculators/page.tsx" },
-  { path: "/systems", file: "app/systems/page.tsx" },
-  { path: "/tools", file: "app/tools/page.tsx" },
-  { path: "/plants", file: "app/plants/page.tsx" },
+  { path: "/tools", file: "data/tools.ts" },
+  { path: "/plants", file: "data/plants.ts" },
   { path: "/about", file: "app/about/page.tsx" },
   { path: "/editorial-process", file: "app/editorial-process/page.tsx" },
   { path: "/sources", file: "app/sources/page.tsx" },
@@ -22,12 +19,9 @@ const staticRoutes = [
 
 const entityGroups: Array<{ items: Array<{ slug: string }>; prefix: string; files: string[] }> = [
   { items: symptoms, prefix: "/diagnose", files: ["data/symptoms.ts", "data/guides.ts"] },
-  { items: publishedCauses, prefix: "/causes", files: ["data/causes.ts"] },
-  { items: publishedSolutions, prefix: "/solutions", files: ["data/solutions.ts"] },
-  { items: calculators, prefix: "/calculators", files: ["data/calculators.ts"] },
-  { items: systems, prefix: "/systems", files: ["data/systems.ts"] },
-  { items: tools, prefix: "/tools", files: ["data/tools.ts"] },
-  { items: plants, prefix: "/plants", files: ["data/plants.ts"] }
+  { items: calculators, prefix: "/calculators", files: ["data/calculators.ts", "data/pageGuides.ts"] },
+  { items: systems, prefix: "/systems", files: ["data/systems.ts", "data/pageGuides.ts"] },
+  { items: publishedTools, prefix: "/tools", files: ["data/tools.ts", "data/pageGuides.ts"] }
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -6,9 +6,12 @@ import { DripCalculator } from "@/components/calculators/DripCalculator";
 import { SeedStartingCalculator } from "@/components/calculators/SeedStartingCalculator";
 import { VolumeCalculator } from "@/components/calculators/VolumeCalculator";
 import { EmailCapture } from "@/components/EmailCapture";
+import { GuideSections } from "@/components/GuideSections";
 import { SidebarPanel } from "@/components/SidebarPanel";
+import { SourceList } from "@/components/SourceList";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbSchema";
-import { calculators, getCalculator, getSource, getTool, isDefined, siteUrl } from "@/lib/content";
+import { calculators, getCalculator, getPageGuide, getSources, getTool, isDefined, siteUrl } from "@/lib/content";
+import { contentHref } from "@/lib/mergedPages";
 import { buildPageMetadata } from "@/lib/pageMetadata";
 
 export function generateStaticParams() {
@@ -37,7 +40,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ slu
   }
 
   const relatedTools = calculator.relatedTools.map((toolSlug) => getTool(toolSlug)).filter(isDefined);
-  const relatedSources = (calculator.sources ?? []).map((id) => getSource(id)).filter(isDefined);
+  const relatedSources = getSources(calculator.sources);
 
   const breadcrumbItems = [{ href: "/", label: "Home" }, { href: "/calculators", label: "Calculators" }, { label: calculator.name }];
   const breadcrumbJsonLd = buildBreadcrumbSchema(breadcrumbItems, siteUrl);
@@ -47,7 +50,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ slu
       <Breadcrumbs items={breadcrumbItems} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <div className="mt-5 grid gap-10 lg:grid-cols-[minmax(0,760px)_320px]">
-        <article>
+        <article className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-dark">Calculator</p>
           <h1 className="mt-3 font-serif text-4xl text-green-dark">{calculator.name}</h1>
           <p className="mt-4 text-lg text-muted">{calculator.description}</p>
@@ -69,21 +72,11 @@ export default async function CalculatorPage({ params }: { params: Promise<{ slu
             <section className="mt-8 border border-border bg-paper-light p-5 shadow-panel">
               <h2 className="font-serif text-2xl text-green-dark">Why this matters</h2>
               <p className="mt-3 text-[15px] leading-7">{calculator.context}</p>
-              {relatedSources.length > 0 && (
-                <p className="mt-4 text-sm text-muted">
-                  Source:{" "}
-                  {relatedSources.map((source, index) => (
-                    <span key={source.id}>
-                      {index > 0 ? ", " : ""}
-                      <a href={source.url} className="underline-offset-4 hover:underline">
-                        {source.organization}: {source.title}
-                      </a>
-                    </span>
-                  ))}
-                </p>
-              )}
             </section>
           )}
+
+          <GuideSections sections={getPageGuide(`/calculators/${calculator.slug}`)} />
+          <SourceList sources={relatedSources} />
 
           <div className="mt-8">
             <EmailCapture source={`calculator-${calculator.slug}`} />
@@ -95,7 +88,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ slu
             <ul className="space-y-3">
               {relatedTools.map((tool) => (
                 <li key={tool.slug}>
-                  <Link href={`/tools/${tool.slug}`} className="font-semibold underline-offset-4 hover:underline">
+                  <Link href={contentHref(`/tools/${tool.slug}`)} className="font-semibold underline-offset-4 hover:underline">
                     {tool.name}
                   </Link>
                   <p className="mt-1 text-sm text-muted">{tool.description}</p>

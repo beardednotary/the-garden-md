@@ -1,0 +1,40 @@
+/**
+ * Search terms that lead to a section inside a guide rather than to a page.
+ * Every href is an address people can open directly, including its #section.
+ */
+export const searchTopics: Array<{ title: string; href: string; keywords?: string }> = [
+  { title: "Overwatering", href: "/diagnose/soil-staying-wet#overwatering", keywords: "overwatered root rot soggy too much water" },
+  { title: "Poor drainage", href: "/diagnose/soil-staying-wet#poor-drainage", keywords: "clay standing water percolation test" },
+  { title: "Improve soil drainage", href: "/diagnose/soil-staying-wet#improve-drainage", keywords: "compacted clay" },
+  { title: "Underwatering", href: "/diagnose/wilting#underwatering", keywords: "dry thirsty drooping drought" },
+  { title: "Bacterial wilt", href: "/diagnose/wilting#wilt-diseases-and-borers", keywords: "fusarium cucumber beetle" },
+  { title: "Squash vine borer", href: "/diagnose/wilting#wilt-diseases-and-borers" },
+  { title: "Nitrogen deficiency", href: "/diagnose/yellow-leaves#nitrogen-deficiency", keywords: "low nitrogen pale fertilizer" },
+  { title: "Iron deficiency (chlorosis)", href: "/diagnose/yellow-leaves#iron-deficiency", keywords: "manganese green veins high ph" },
+  { title: "Powdery mildew", href: "/diagnose/white-powder-on-leaves#treat-powdery-mildew", keywords: "white fungus" },
+  { title: "Improve airflow", href: "/diagnose/white-powder-on-leaves#improve-airflow", keywords: "thin prune spacing" },
+  { title: "Aphids", href: "/diagnose/curling-leaves#aphids", keywords: "greenfly honeydew ants" },
+  { title: "Tomato leaf roll", href: "/diagnose/curling-leaves#tomato-leaf-roll" },
+  { title: "Slugs and snails", href: "/diagnose/holes-in-leaves#slugs", keywords: "slime" },
+  { title: "Flea beetles", href: "/diagnose/holes-in-leaves#flea-beetles" },
+  { title: "Caterpillars and hornworms", href: "/diagnose/holes-in-leaves#caterpillars", keywords: "cabbage worm bt" },
+  { title: "Insect netting", href: "/diagnose/holes-in-leaves#netting", keywords: "row cover mesh hoops" },
+  { title: "Black spot on roses", href: "/diagnose/black-spot-on-leaves#treat-black-spot", keywords: "fungus fungicide" },
+  { title: "Tomato leaf spots", href: "/diagnose/black-spot-on-leaves#spots-on-tomatoes", keywords: "septoria early blight bacterial speck" },
+  { title: "Leaf scorch", href: "/diagnose/brown-leaf-tips-and-edges#leaf-scorch", keywords: "burnt edges drought" },
+  { title: "Low humidity", href: "/diagnose/brown-leaf-tips-and-edges#low-humidity", keywords: "dry air misting" },
+  { title: "Salt buildup in pots", href: "/diagnose/brown-leaf-tips-and-edges#salt-buildup", keywords: "fertilizer burn white crust flush" },
+  { title: "Not enough light", href: "/diagnose/leggy-stretched-growth#insufficient-light", keywords: "low light leggy" },
+  { title: "Fungus gnats", href: "/diagnose/small-flies-around-soil#control-fungus-gnats", keywords: "bti mosquito bits larvae" },
+  { title: "Cold drafts and heat vents", href: "/diagnose/sudden-leaf-drop#temperature-stress", keywords: "temperature stress" },
+  { title: "Blossom drop", href: "/diagnose/plants-not-producing-fruit#blossom-drop", keywords: "flowers falling heat" },
+  { title: "Hand-pollinating squash", href: "/diagnose/plants-not-producing-fruit#squash-and-cucumbers", keywords: "pollination male female flowers" },
+  { title: "Spider mites", href: "/diagnose/stippled-or-webbed-leaves#treat-spider-mites", keywords: "webbing" },
+  { title: "Mealybugs and scale", href: "/diagnose/sticky-residue-or-cottony-spots#treat-mealybugs-and-scale", keywords: "cottony sticky honeydew" },
+  { title: "Repotting", href: "/diagnose/roots-growing-out-of-pot#how-to-repot", keywords: "root bound rootbound repot" },
+  { title: "Test your soil", href: "/tools/soil-test-kits#how-to-test-soil", keywords: "ph soil sample lab" },
+  { title: "Install drip irrigation", href: "/tools/drip-irrigation-kits#how-to-install-drip", keywords: "emitters soaker hose" },
+  { title: "Plan an irrigation system", href: "/calculators/drip-irrigation-planner#plan-the-system", keywords: "zones emitter spacing" },
+  { title: "Mulch a garden bed", href: "/calculators/mulch-calculator#how-to-mulch", keywords: "straw bark wood chips" },
+  { title: "Vacation watering", href: "/systems/container-watering-system#vacation-watering", keywords: "holiday away travel" }
+];

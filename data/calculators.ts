@@ -26,10 +26,11 @@ export const calculators: Calculator[] = [
     name: "Mulch calculator",
     metaTitle: "Mulch Calculator: Bags and Cubic Yards",
     description:
-      "Work out how many bags or cubic yards of mulch are needed for a bed, border, or path.",
+      "Work out how many bags or cubic yards of mulch you need, then see how deep to spread it, which type to use, and what to avoid.",
     relatedTools: ["raised-bed-tools"],
     formulaLabel: "area x mulch depth",
-    config: { kind: "volume", bagSizeCubicFeet: 2, bagLabel: "2 cu ft mulch bags" }
+    config: { kind: "volume", bagSizeCubicFeet: 2, bagLabel: "2 cu ft mulch bags" },
+    sources: ["src-umn-mulching", "src-umd-slugs"]
   },
   {
     slug: "compost-calculator",
@@ -46,17 +47,15 @@ export const calculators: Calculator[] = [
     name: "Drip irrigation planner",
     metaTitle: "Drip Irrigation Calculator for Garden Beds",
     description:
-      "A planning guide for line length, timer placement, and emitter spacing in a basic bed setup.",
+      "Work out how much drip tubing and how many emitters your beds need, then plan the timer, pressure regulator, and spacing for your soil.",
     relatedTools: ["hose-timers", "drip-irrigation-kits"],
     formulaLabel: "bed length x rows with allowance for bends and connections",
     config: { kind: "drip" },
-    context:
-      "A drip system's real advantage isn't convenience, it's consistency. Most watering-related plant problems come from swinging between too dry and too wet, not from an absolute lack of water, and delivering the same amount to the same spot on the same schedule removes most of that guesswork. The tradeoff is upfront setup: pressure, emitter spacing, and line length all need to be roughly right before it becomes as effortless as it sounds.",
     sources: ["src-clemson-drip", "src-umd-drip"],
     relatedContent: [
-      { href: "/causes/underwatering", label: "Underwatering" },
-      { href: "/diagnose/soil-staying-wet#overwatering", label: "Overwatering" },
-      { href: "/systems/planning-a-garden-irrigation-system", label: "Planning a garden irrigation system" }
+      { href: "/tools/drip-irrigation-kits", label: "Drip irrigation kits" },
+      { href: "/systems/raised-bed-watering", label: "How to water a raised bed" },
+      { href: "/systems/container-watering-system", label: "How to water potted plants" }
     ]
   },
   {
@@ -69,11 +68,11 @@ export const calculators: Calculator[] = [
     formulaLabel: "last frost date +/- weeks per crop",
     config: { kind: "seedStarting" },
     context:
-      "Timing is the single biggest lever in whether a transplant survives its first week outside. Starting too early usually means leggy, root-bound seedlings that have sat in trays too long; starting too late means a shorter season and a smaller harvest. The ranges here are deliberately wide, since a \"last frost date\" is a statistical average, not a guarantee — a warm spring can bring it early, and a late cold snap can still catch you off guard even after the average date has passed.",
+      "Start too early and seedlings get leggy and outgrow their pots. Start too late and you lose part of the season. The ranges here are wide on purpose, because a last frost date is an average, not a promise. A late cold snap can still come after it.",
     sources: ["src-umn-seed-starting", "src-umd-seed-starting"],
     relatedContent: [
-      { href: "/diagnose/leggy-stretched-growth", label: "Leggy, stretched growth" },
-      { href: "/causes/insufficient-light", label: "Insufficient light" }
+      { href: "/diagnose/leggy-stretched-growth#fix-leggy-seedlings", label: "How to stop seedlings getting leggy" },
+      { href: "/plants", label: "Common problems by plant" }
     ]
   }
 ];

@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { ProductCard } from "@/components/ProductCard";
 import { SectionHeading } from "@/components/SectionHeading";
+import { getTool, isDefined } from "@/lib/content";
 import type { GuideSection } from "@/lib/types";
 
 export function GuideSections({ sections }: { sections: GuideSection[] }) {
@@ -83,6 +85,11 @@ export function GuideSections({ sections }: { sections: GuideSection[] }) {
               ))}
             </ul>
           )}
+
+          {section.products
+            ?.map((slug) => getTool(slug))
+            .filter(isDefined)
+            .map((tool) => <ProductCard key={tool.slug} tool={tool} />)}
         </section>
       ))}
     </>

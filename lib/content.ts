@@ -1,8 +1,7 @@
 import { calculators } from "@/data/calculators";
-import { causes } from "@/data/causes";
 import { guides } from "@/data/guides";
+import { pageGuides } from "@/data/pageGuides";
 import { plants } from "@/data/plants";
-import { solutions } from "@/data/solutions";
 import { sources } from "@/data/sources";
 import { symptoms } from "@/data/symptoms";
 import { systems } from "@/data/systems";
@@ -11,9 +10,7 @@ import { isMerged } from "@/lib/mergedPages";
 
 export {
   calculators,
-  causes,
   plants,
-  solutions,
   sources,
   symptoms,
   systems,
@@ -26,32 +23,28 @@ export function isDefined<T>(value: T | undefined): value is T {
   return value !== undefined;
 }
 
-/** Causes and solutions that still have their own page. Merged ones redirect to a symptom guide. */
-export const publishedCauses = causes.filter((entry) => !isMerged(`/causes/${entry.slug}`));
-export const publishedSolutions = solutions.filter((entry) => !isMerged(`/solutions/${entry.slug}`));
+/** Tools that still have their own page. The rest are product cards inside a guide. */
+export const publishedTools = tools.filter((entry) => !isMerged(`/tools/${entry.slug}`));
 
 export function getGuide(symptomSlug: string) {
   return guides[symptomSlug] ?? [];
+}
+
+/** Guide sections for a tool, calculator, or watering page. */
+export function getPageGuide(path: string) {
+  return pageGuides[path] ?? [];
+}
+
+export function getSources(ids: string[] = []) {
+  return ids.map((id) => getSource(id)).filter(isDefined);
 }
 
 export function getSymptom(slug: string) {
   return symptoms.find((entry) => entry.slug === slug);
 }
 
-export function getCause(slug: string) {
-  return causes.find((entry) => entry.slug === slug);
-}
-
-export function getSolution(slug: string) {
-  return solutions.find((entry) => entry.slug === slug);
-}
-
 export function getTool(slug: string) {
   return tools.find((entry) => entry.slug === slug);
-}
-
-export function getPlant(slug: string) {
-  return plants.find((entry) => entry.slug === slug);
 }
 
 export function getCalculator(slug: string) {

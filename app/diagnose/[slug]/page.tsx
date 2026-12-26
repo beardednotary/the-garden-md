@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ContentImageGallery } from "@/components/ContentImage";
 import { FieldNote } from "@/components/FieldNote";
@@ -7,11 +8,12 @@ import { GuideSections } from "@/components/GuideSections";
 import { QuickTable } from "@/components/QuickTable";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SidebarPanel } from "@/components/SidebarPanel";
+import { SourceList } from "@/components/SourceList";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { EmailCapture } from "@/components/EmailCapture";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { getLastModifiedDate } from "@/lib/lastModified";
-import { getCause, getGuide, getSource, getSymptom, isDefined, siteUrl, symptoms, tools } from "@/lib/content";
+import { getGuide, getSources, getSymptom, siteUrl, symptoms, tools } from "@/lib/content";
 import { contentHref } from "@/lib/mergedPages";
 import { buildPageMetadata } from "@/lib/pageMetadata";
 
@@ -43,11 +45,9 @@ export default async function SymptomPage({ params }: { params: Promise<{ slug: 
     notFound();
   }
 
-  const likelyCauses = symptom.commonCauses.map((causeSlug) => getCause(causeSlug)).filter(isDefined);
-
   const guide = getGuide(symptom.slug);
   const relevantTools = tools.filter((entry) => symptom.recommendedTools.includes(entry.slug));
-  const relatedSources = symptom.sources.map((id) => getSource(id)).filter(isDefined);
+  const relatedSources = getSources(symptom.sources);
   const lastModified = getLastModifiedDate("data/symptoms.ts", "data/guides.ts");
   const updatedDateLabel = lastModified.toLocaleDateString("en-US", {
     year: "numeric",
@@ -134,44 +134,7 @@ export default async function SymptomPage({ params }: { params: Promise<{ slug: 
 
           <GuideSections sections={guide} />
 
-          {guide.length === 0 && likelyCauses.length > 0 && (
-            <section className="mt-10">
-              <SectionHeading eyebrow="Likely Causes" title="Most likely causes to check first" />
-              <div className="space-y-4">
-                {likelyCauses.map((cause) => (
-                  <article key={cause.slug} className="border border-border bg-paper-light p-5 shadow-panel">
-                    <h2 className="font-serif text-2xl text-green-dark">
-                      <Link href={contentHref(`/causes/${cause.slug}`)} className="underline-offset-4 hover:underline">
-                        {cause.name}
-                      </Link>
-                    </h2>
-                    <p className="mt-3 text-[15px] leading-7">{cause.description}</p>
-                    <ul className="mt-4 space-y-2 text-[15px]">
-                      {cause.confirmationSteps.map((step) => (
-                        <li key={step}>{step}</li>
-                      ))}
-                    </ul>
-                  </article>
-                ))}
-              </div>
-            </section>
-          )}
-
-          <section className="mt-10">
-            <SectionHeading eyebrow="Sources" title="Reference material used on this page" />
-            <div className="space-y-4">
-              {relatedSources.map((source) => (
-                <article key={source.id} className="border border-border bg-paper-light p-5 shadow-panel">
-                  <h2 className="font-serif text-2xl text-green-dark">{source.organization}</h2>
-                  <p className="mt-2 text-[15px]">{source.title}</p>
-                  {source.updated && <p className="mt-1 text-sm text-muted">Updated: {source.updated}</p>}
-                  <a href={source.url} className="mt-3 inline-block text-sm text-green-dark underline-offset-4 hover:underline">
-                    Read the article
-                  </a>
-                </article>
-              ))}
-            </div>
-          </section>
+          <SourceList sources={relatedSources} />
 
           <div className="mt-10">
             <EmailCapture source={`diagnose-${symptom.slug}`} />
@@ -195,7 +158,7 @@ export default async function SymptomPage({ params }: { params: Promise<{ slug: 
             <ul className="space-y-3">
               {relevantTools.map((tool) => (
                 <li key={tool.slug}>
-                  <Link href={`/tools/${tool.slug}`} className="font-semibold underline-offset-4 hover:underline">
+                  <Link href={contentHref(`/tools/${tool.slug}`)} className="font-semibold underline-offset-4 hover:underline">
                     {tool.name}
                   </Link>
                   <p className="mt-1 text-sm text-muted">{tool.description}</p>
@@ -210,6 +173,7 @@ export default async function SymptomPage({ params }: { params: Promise<{ slug: 
                 </li>
               ))}
             </ul>
+            <AffiliateDisclosure />
           </SidebarPanel>
           <SidebarPanel title="Related Symptoms">
             <ul className="space-y-2">

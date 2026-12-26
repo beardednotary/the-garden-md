@@ -34,8 +34,6 @@ export type Symptom = {
   aliases: string[];
   bodyArea: string;
   urgency: string;
-  /** Cause slugs, in the order a gardener should check them. */
-  commonCauses: string[];
   relatedSymptoms: string[];
   recommendedTools: string[];
   fieldCheck: string;
@@ -50,7 +48,7 @@ export type Symptom = {
   video?: VideoEmbed;
 };
 
-/** One section of a full symptom guide. Set only the parts the section needs. */
+/** One section of a guide. Set only the parts the section needs. */
 export type GuideSection = {
   /** Page anchor. lib/mergedPages.ts redirects old pages to these, so change both together. */
   id: string;
@@ -64,38 +62,8 @@ export type GuideSection = {
   bullets?: string[];
   note?: string;
   links?: Array<{ href: string; label: string }>;
-};
-
-export type Cause = {
-  slug: string;
-  name: string;
-  /** Search-result title, without the site name. Keep to 49 characters. */
-  metaTitle: string;
-  category: string;
-  description: string;
-  symptoms: string[];
-  typicalPlants: string[];
-  confirmationSteps: string[];
-  fixes: string[];
-  tools: string[];
-  sources: string[];
-  image?: ContentImage;
-};
-
-export type Solution = {
-  slug: string;
-  name: string;
-  /** Search-result title, without the site name. Keep to 49 characters. */
-  metaTitle: string;
-  difficulty: string;
-  time: string;
-  cost: string;
-  summary: string;
-  steps: string[];
-  requiredTools: string[];
-  helpsWith: string[];
-  sources: string[];
-  video?: VideoEmbed;
+  /** Tool slugs to show as product cards. Each card's anchor is the tool slug. */
+  products?: string[];
 };
 
 export type ToolEntry = {
@@ -106,6 +74,7 @@ export type ToolEntry = {
   category: string;
   typicalPrice: string;
   useCases: string[];
+  /** Symptom slugs. */
   worksFor: string[];
   avoidIf: string[];
   features: string[];
@@ -118,15 +87,19 @@ export type ToolEntry = {
 };
 
 export type Plant = {
+  /** Anchor on the /plants page. */
   slug: string;
   name: string;
-  /** Search-result title, without the site name. Keep to 49 characters. */
-  metaTitle: string;
   season: string;
-  difficulty: string;
-  commonProblems: string[];
-  recommendedSystems: string[];
   summary: string;
+  problems: Array<{
+    sign: string;
+    cause: string;
+    /** Guide that covers the fix, and the text for its link. */
+    href: string;
+    action: string;
+  }>;
+  sources: string[];
 };
 
 export type VolumeCalculatorConfig = {
@@ -173,8 +146,10 @@ export type SystemEntry = {
   name: string;
   /** Search-result title, without the site name. Keep to 49 characters. */
   metaTitle: string;
+  title: string;
+  /** Search-result description and card text. */
   summary: string;
-  idealFor: string[];
-  watchFor: string[];
+  intro: string;
   relatedTools: string[];
+  sources: string[];
 };

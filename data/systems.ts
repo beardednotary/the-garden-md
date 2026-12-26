@@ -1,70 +1,44 @@
 import type { SystemEntry } from "@/lib/types";
 
+/** Watering guides. The full text is in data/pageGuides.ts. */
 export const systems: SystemEntry[] = [
   {
     slug: "raised-bed-watering",
     name: "Raised bed watering",
-    metaTitle: "Raised Bed Watering: What to Set Up and Avoid",
+    metaTitle: "Raised Bed Watering: How Much and How Often",
+    title: "How to water a raised bed",
     summary:
-      "A practical watering setup for gardeners who want fewer stress swings and more predictable soil moisture.",
-    idealFor: ["Vegetable beds", "Mixed annual beds", "Gardeners who water by hand now"],
-    watchFor: ["Shallow daily watering", "Dry pockets near edges", "Inconsistent timer schedules"],
-    relatedTools: ["hose-timers", "soil-moisture-meters"]
-  },
-  {
-    slug: "drip-irrigation-for-one-raised-bed",
-    name: "Drip irrigation for one raised bed",
-    metaTitle: "Simple Drip Irrigation for One Raised Bed",
-    summary:
-      "A simple one-bed drip setup that keeps the first project manageable.",
-    idealFor: ["New raised bed gardeners", "Hot summer watering", "Vacation coverage"],
-    watchFor: ["Wrong pressure", "Emitter gaps", "Timer drift"],
-    relatedTools: ["hose-timers", "raised-bed-tools", "drip-irrigation-kits"]
-  },
-  {
-    slug: "vacation-watering",
-    name: "Vacation watering",
-    metaTitle: "Vacation Watering for Gardens and Containers",
-    summary:
-      "A basic plan for keeping beds and containers alive while you are away without soaking everything first.",
-    idealFor: ["Summer travel", "Containers", "Mixed sun exposures"],
-    watchFor: ["Pre-trip overwatering", "Clogged emitters", "Unstable hose connections"],
-    relatedTools: ["hose-timers", "soil-moisture-meters"]
-  },
-  {
-    slug: "planning-a-garden-irrigation-system",
-    name: "Planning a garden irrigation system",
-    metaTitle: "How to Plan a Garden Irrigation System",
-    summary:
-      "Work out what you actually need before buying parts. Zone count, timer type, and delivery method matter more than any specific product.",
-    idealFor: [
-      "Gardeners with more than one bed or area to water",
-      "Anyone about to buy a full irrigation kit",
-      "Yards with mixed sun exposure and container areas"
-    ],
-    watchFor: [
-      "Buying a kit sized for the wrong area",
-      "Skipping a pressure regulator",
-      "One timer trying to run zones with different water needs"
-    ],
-    relatedTools: ["hose-timers", "drip-irrigation-kits", "soil-moisture-meters"]
+      "How many gallons a raised bed needs each week, the best ways to water it, and a simple drip setup with a timer for your first bed.",
+    intro:
+      "Raised beds dry out faster than the ground. Aim for about an inch of water a week, more in hot weather, and check the soil two inches down before you water.",
+    relatedTools: ["drip-irrigation-kits", "hose-timers", "soil-moisture-meters"],
+    sources: [
+      "src-umn-raised-beds",
+      "src-umn-watering-vegetables",
+      "src-clemson-drip",
+      "src-umd-drip",
+      "src-umn-mulching"
+    ]
   },
   {
     slug: "container-watering-system",
-    name: "Container and houseplant watering system",
-    metaTitle: "Container and Houseplant Watering Systems",
+    name: "Watering pots and houseplants",
+    metaTitle: "How to Water Potted Plants, Even on Vacation",
+    title: "How to water potted plants",
     summary:
-      "A simple setup for keeping potted plants and houseplants on a consistent schedule without daily hand-watering.",
-    idealFor: [
-      "Multiple containers or houseplants in one area",
-      "Vacation or travel coverage",
-      "Plants that dry out faster than in-ground beds"
-    ],
-    watchFor: [
-      "Pots without drainage holes",
-      "One watering schedule for pots of very different sizes",
-      "Self-watering reservoirs that stay full and never actually dry out"
-    ],
-    relatedTools: ["soil-moisture-meters", "hose-timers"]
+      "How often to water outdoor pots and houseplants, when self-watering pots make sense, and how to keep plants alive while you're on vacation.",
+    intro:
+      "Pots hold little soil, so they dry out much faster than garden beds. Check the mix with a finger, water until it drains, and don't rely on a fixed schedule.",
+    relatedTools: ["soil-moisture-meters", "drip-irrigation-kits", "hose-timers"],
+    sources: [
+      "src-iowa-containers",
+      "src-umn-container-watering",
+      "src-umn-watering-houseplants",
+      "src-umd-containers",
+      "src-illinois-houseplant-care",
+      "src-umn-raised-beds",
+      "src-umn-succulents",
+      "src-clemson-drip"
+    ]
   }
 ];

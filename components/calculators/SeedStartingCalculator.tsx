@@ -73,7 +73,7 @@ export function SeedStartingCalculator() {
                   <tr key={crop.slug} className="border-b border-border align-top last:border-0">
                     <td className="py-3 pr-3 font-semibold text-green-dark">
                       {crop.plantSlug ? (
-                        <Link href={`/plants/${crop.plantSlug}`} className="underline-offset-4 hover:underline">
+                        <Link href={`/plants#${crop.plantSlug}`} className="underline-offset-4 hover:underline">
                           {crop.name}
                         </Link>
                       ) : (

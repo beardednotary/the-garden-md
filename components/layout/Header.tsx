@@ -4,10 +4,7 @@ import { SearchBox } from "@/components/SearchBox";
 
 const navItems = [
   { href: "/diagnose", label: "Diagnose" },
-  { href: "/causes", label: "Causes" },
-  { href: "/solutions", label: "Solutions" },
   { href: "/calculators", label: "Calculators" },
-  { href: "/systems", label: "Systems" },
   { href: "/tools", label: "Tools" },
   { href: "/plants", label: "Plants" },
   { href: "/about", label: "About" }

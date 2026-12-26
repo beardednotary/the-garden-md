@@ -21,7 +21,7 @@ export default function TermsPage() {
       <h2 className="mt-10 font-serif text-2xl text-green-dark">What This Site Is</h2>
       <p className="mt-3">
         GardenMD publishes general, educational information for diagnosing and fixing common garden
-        problems, along with calculators, systems guides, and tool recommendations. It is not professional
+        problems, along with calculators, watering guides, and tool recommendations. It is not professional
         horticultural, agricultural, or landscaping advice, and it is not a substitute for a local extension
         office, certified arborist, or other qualified professional when the situation calls for one.
       </p>
