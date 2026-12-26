@@ -36,5 +36,12 @@ export const searchTopics: Array<{ title: string; href: string; keywords?: strin
   { title: "Install drip irrigation", href: "/tools/drip-irrigation-kits#how-to-install-drip", keywords: "emitters soaker hose" },
   { title: "Plan an irrigation system", href: "/calculators/drip-irrigation-planner#plan-the-system", keywords: "zones emitter spacing" },
   { title: "Mulch a garden bed", href: "/calculators/mulch-calculator#how-to-mulch", keywords: "straw bark wood chips" },
-  { title: "Vacation watering", href: "/systems/container-watering-system#vacation-watering", keywords: "holiday away travel" }
+  { title: "Vacation watering", href: "/systems/container-watering-system#vacation-watering", keywords: "holiday away travel" },
+  { title: "Mel's Mix recipe", href: "/calculators/raised-bed-soil-calculator#mels-mix", keywords: "square foot gardening peat vermiculite coir" },
+  { title: "Raised bed soil mixes", href: "/calculators/raised-bed-soil-calculator#soil-mixes", keywords: "topsoil fill cubic yards" },
+  { title: "Pot size for vegetables", href: "/calculators/container-soil-calculator#pot-size-by-vegetable", keywords: "container gallon liters litres planter" },
+  { title: "How much compost to use", href: "/calculators/compost-calculator#how-much-compost", keywords: "lawn top dressing amend soil" },
+  { title: "Drip irrigation run time", href: "/calculators/drip-irrigation-planner#run-time", keywords: "how long gallons per hour" },
+  { title: "Find your last frost date", href: "/calculators/seed-starting-calculator#find-your-frost-date", keywords: "freeze map noaa" },
+  { title: "Harden off seedlings", href: "/calculators/seed-starting-calculator#harden-off", keywords: "transplant outside" }
 ];

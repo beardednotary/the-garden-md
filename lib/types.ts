@@ -104,9 +104,16 @@ export type Plant = {
 
 export type VolumeCalculatorConfig = {
   kind: "volume";
-  bagSizeCubicFeet: number;
-  bagLabel: string;
-  showMelsMixBreakdown?: boolean;
+  inputTitle: string;
+  /** What's being bought, as it reads mid-sentence. */
+  material: string;
+  /** Starting measurements, in feet, feet, and inches. */
+  defaults: { length: number; width: number; depth: number };
+  presetLabel: string;
+  depthPresets: Array<{ label: string; inches: number }>;
+  /** Bag sizes sold, in cubic feet, most common first. */
+  bagSizes: number[];
+  showSoilMixes?: boolean;
 };
 
 export type ContainerCalculatorConfig = {

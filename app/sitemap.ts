@@ -19,7 +19,7 @@ const staticRoutes = [
 
 const entityGroups: Array<{ items: Array<{ slug: string }>; prefix: string; files: string[] }> = [
   { items: symptoms, prefix: "/diagnose", files: ["data/symptoms.ts", "data/guides.ts"] },
-  { items: calculators, prefix: "/calculators", files: ["data/calculators.ts", "data/pageGuides.ts"] },
+  { items: calculators, prefix: "/calculators", files: ["data/calculators.ts", "data/calculatorGuides.ts"] },
   { items: systems, prefix: "/systems", files: ["data/systems.ts", "data/pageGuides.ts"] },
   { items: publishedTools, prefix: "/tools", files: ["data/tools.ts", "data/pageGuides.ts"] }
 ];

@@ -1,134 +1,155 @@
 "use client";
 
 import { useState } from "react";
+import { Choice, EmptyResult, NumberField, Panel, ResultList, show } from "@/components/calculators/fields";
+import { pottingMixBags, vegetablePotSizes } from "@/data/containerSizes";
+import {
+  bagsNeeded,
+  DRY_QUARTS_PER_CUBIC_FOOT,
+  GALLONS_PER_CUBIC_FOOT,
+  INCHES_PER_CM,
+  LITERS_PER_CUBIC_FOOT,
+  positive,
+  roundPotVolume
+} from "@/lib/gardenMath";
+
+type Units = "inches" | "cm";
+
+function convert(value: string, factor: number) {
+  const parsed = positive(value);
+  return parsed ? String(Math.round(parsed * factor * 10) / 10) : value;
+}
 
 export function ContainerCalculator() {
+  const [units, setUnits] = useState<Units>("inches");
   const [shape, setShape] = useState<"round" | "rectangular">("round");
-  const [diameter, setDiameter] = useState("");
-  const [length, setLength] = useState("");
-  const [width, setWidth] = useState("");
-  const [depth, setDepth] = useState("");
+  const [top, setTop] = useState("12");
+  const [bottom, setBottom] = useState("9");
+  const [length, setLength] = useState("24");
+  const [width, setWidth] = useState("8");
+  const [depth, setDepth] = useState("11");
+  const [count, setCount] = useState("1");
 
-  const d = parseFloat(depth);
-  let cubicFeet = 0;
-  let valid = false;
+  const changeUnits = (next: Units) => {
+    if (next === units) {
+      return;
+    }
+    const factor = next === "cm" ? 1 / INCHES_PER_CM : INCHES_PER_CM;
+    setTop(convert(top, factor));
+    setBottom(convert(bottom, factor));
+    setLength(convert(length, factor));
+    setWidth(convert(width, factor));
+    setDepth(convert(depth, factor));
+    setUnits(next);
+  };
 
-  if (shape === "round") {
-    const dia = parseFloat(diameter);
-    if (Number.isFinite(dia) && Number.isFinite(d) && dia > 0 && d > 0) {
-      const radiusFeet = dia / 12 / 2;
-      cubicFeet = Math.PI * radiusFeet * radiusFeet * (d / 12);
-      valid = true;
-    }
-  } else {
-    const l = parseFloat(length);
-    const w = parseFloat(width);
-    if (Number.isFinite(l) && Number.isFinite(w) && Number.isFinite(d) && l > 0 && w > 0 && d > 0) {
-      cubicFeet = (l / 12) * (w / 12) * (d / 12);
-      valid = true;
-    }
+  const toInches = units === "cm" ? INCHES_PER_CM : 1;
+  const d = positive(depth);
+  const n = positive(count);
+  const t = positive(top);
+  const l = positive(length);
+  const w = positive(width);
+
+  let each: number | null = null;
+  if (shape === "round" && t && d) {
+    each = roundPotVolume(t * toInches, (positive(bottom) ?? t) * toInches, d * toInches);
+  } else if (shape === "rectangular" && l && w && d) {
+    each = (l * w * d * toInches ** 3) / 1728;
   }
 
-  const quarts = cubicFeet * 29.92;
-  const gallons = cubicFeet * 7.48;
-
-  const shapeButtonClasses = (active: boolean) =>
-    `border px-4 py-2 text-sm font-semibold ${
-      active ? "border-green-dark bg-green-dark text-paper-light" : "border-border bg-paper text-ink"
-    }`;
+  const total = each && n ? each * n : null;
+  const gallonsEach = each ? each * GALLONS_PER_CUBIC_FOOT : 0;
+  const fits = vegetablePotSizes.filter((entry) => entry.gallons <= gallonsEach + 0.05);
 
   return (
     <>
-      <section className="mt-8 border border-border bg-paper-light p-5 shadow-panel">
-        <h2 className="font-serif text-2xl text-green-dark">Inputs</h2>
-        <div className="mt-4 flex gap-3">
-          <button type="button" onClick={() => setShape("round")} className={shapeButtonClasses(shape === "round")}>
-            Round pot
-          </button>
-          <button
-            type="button"
-            onClick={() => setShape("rectangular")}
-            className={shapeButtonClasses(shape === "rectangular")}
-          >
-            Rectangular
-          </button>
+      <Panel title="Your pot">
+        <div className="mt-4 flex flex-wrap justify-between gap-3">
+          <Choice
+            label="Pot shape"
+            value={shape}
+            onChange={setShape}
+            options={[
+              { value: "round", label: "Round" },
+              { value: "rectangular", label: "Square or rectangular" }
+            ]}
+          />
+          <Choice
+            label="Units"
+            value={units}
+            onChange={changeUnits}
+            options={[
+              { value: "inches", label: "Inches" },
+              { value: "cm", label: "cm" }
+            ]}
+          />
         </div>
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
+        <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
           {shape === "round" ? (
-            <label className="block text-sm text-ink">
-              <span className="mb-2 block font-semibold text-green-dark">Diameter (inches)</span>
-              <input
-                type="number"
-                min="0"
-                step="0.5"
-                inputMode="decimal"
-                value={diameter}
-                onChange={(event) => setDiameter(event.target.value)}
-                className="w-full border border-border bg-paper px-3 py-2"
-                placeholder="e.g. 14"
+            <>
+              <NumberField label={`Width at top (${units})`} value={top} onChange={setTop} step="any" />
+              <NumberField
+                label={`Width at base (${units})`}
+                value={bottom}
+                onChange={setBottom}
+                step="any"
+                hint="Leave blank if the sides are straight"
               />
-            </label>
+            </>
           ) : (
             <>
-              <label className="block text-sm text-ink">
-                <span className="mb-2 block font-semibold text-green-dark">Length (inches)</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.5"
-                  inputMode="decimal"
-                  value={length}
-                  onChange={(event) => setLength(event.target.value)}
-                  className="w-full border border-border bg-paper px-3 py-2"
-                  placeholder="e.g. 24"
-                />
-              </label>
-              <label className="block text-sm text-ink">
-                <span className="mb-2 block font-semibold text-green-dark">Width (inches)</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.5"
-                  inputMode="decimal"
-                  value={width}
-                  onChange={(event) => setWidth(event.target.value)}
-                  className="w-full border border-border bg-paper px-3 py-2"
-                  placeholder="e.g. 10"
-                />
-              </label>
+              <NumberField label={`Length (${units})`} value={length} onChange={setLength} step="any" />
+              <NumberField label={`Width (${units})`} value={width} onChange={setWidth} step="any" />
             </>
           )}
-          <label className="block text-sm text-ink">
-            <span className="mb-2 block font-semibold text-green-dark">Depth (inches)</span>
-            <input
-              type="number"
-              min="0"
-              step="0.5"
-              inputMode="decimal"
-              value={depth}
-              onChange={(event) => setDepth(event.target.value)}
-              className="w-full border border-border bg-paper px-3 py-2"
-              placeholder="e.g. 12"
-            />
-          </label>
+          <NumberField
+            label={`Soil depth (${units})`}
+            value={depth}
+            onChange={setDepth}
+            step="any"
+            hint="Stop about an inch below the rim"
+          />
+          <NumberField label="How many pots" value={count} onChange={setCount} step="1" />
         </div>
-        <p className="mt-3 text-xs text-muted">Result updates automatically as you type.</p>
-      </section>
+      </Panel>
 
-      <section className="mt-8 border border-border bg-paper-light p-5 shadow-panel">
-        <h2 className="font-serif text-2xl text-green-dark">Result</h2>
-        {valid ? (
-          <p className="mt-3 text-[15px] leading-7">
-            You need about <strong>{cubicFeet.toFixed(2)} cubic feet</strong> of potting mix, which is roughly{" "}
-            <strong>{quarts.toFixed(0)} quarts</strong> ({gallons.toFixed(1)} gallons) — most bagged potting mix is
-            sold by the quart, so that is usually the easier number to shop with.
-          </p>
+      <Panel title="What it holds">
+        {each && total && n ? (
+          <>
+            <p className="mt-3 text-lg leading-8" aria-live="polite">
+              {n === 1 ? "This pot holds" : "Each pot holds"} about{" "}
+              <strong>{show(each * LITERS_PER_CUBIC_FOOT, 1)} liters</strong>, or{" "}
+              <strong>{show(gallonsEach, 1)} gallons</strong>.
+            </p>
+            <ResultList
+              rows={[
+                {
+                  label: n === 1 ? "Potting mix to buy" : `Potting mix for ${show(n)} pots`,
+                  value: `${show(total * DRY_QUARTS_PER_CUBIC_FOOT, 1)} quarts (${show(total, 2)} cu ft, ${show(
+                    total * LITERS_PER_CUBIC_FOOT,
+                    1
+                  )} L)`
+                },
+                ...pottingMixBags.map((size) => ({
+                  label: `${size} quart bags`,
+                  value: show(bagsNeeded(total * DRY_QUARTS_PER_CUBIC_FOOT, size))
+                }))
+              ]}
+            />
+            <p className="mt-3 text-[15px] leading-7">
+              {fits.length > 0 ? (
+                <>
+                  <strong>Big enough for:</strong> {fits.map((entry) => entry.name.toLowerCase().replace("swiss", "Swiss")).join(", ")}.
+                </>
+              ) : (
+                "This is too small for most vegetables. Try it for a houseplant or a small herb."
+              )}
+            </p>
+          </>
         ) : (
-          <p className="mt-3 text-[15px] leading-7 text-muted">
-            Choose a shape and enter your container's dimensions above to see an estimate.
-          </p>
+          <EmptyResult>Enter your pot&apos;s measurements above to see what it holds.</EmptyResult>
         )}
-      </section>
+      </Panel>
     </>
   );
 }

@@ -56,11 +56,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ slu
           <p className="mt-4 text-lg text-muted">{calculator.description}</p>
 
           {calculator.config.kind === "volume" && (
-            <VolumeCalculator
-              bagSizeCubicFeet={calculator.config.bagSizeCubicFeet}
-              bagLabel={calculator.config.bagLabel}
-              showMelsMixBreakdown={calculator.config.showMelsMixBreakdown}
-            />
+            <VolumeCalculator config={calculator.config} />
           )}
           {calculator.config.kind === "container" && <ContainerCalculator />}
           {calculator.config.kind === "drip" && <DripCalculator />}

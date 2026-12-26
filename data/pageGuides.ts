@@ -1,10 +1,13 @@
+import { calculatorGuides } from "@/data/calculatorGuides";
 import type { GuideSection } from "@/lib/types";
 
 /**
- * Guide sections for tool, calculator, and watering pages, keyed by page path.
+ * Guide sections for tool, calculator, and watering pages, keyed by page path. The calculator pages
+ * are in calculatorGuides.ts.
  * Every claim should be supported by an article in that page's `sources`.
  */
 export const pageGuides: Record<string, GuideSection[]> = {
+  ...calculatorGuides,
   "/tools/soil-moisture-meters": [
     {
       id: "meter-finger-or-weight",
@@ -199,97 +202,7 @@ export const pageGuides: Record<string, GuideSection[]> = {
     }
   ],
 
-  "/calculators/drip-irrigation-planner": [
-    {
-      id: "plan-the-system",
-      eyebrow: "Before You Buy",
-      title: "How to plan a garden irrigation system",
-      effort: { difficulty: "Moderate", time: "An hour to plan", cost: "$$" },
-      steps: [
-        { title: "Sketch the garden.", body: "Mark each bed, its size, and the distance to the spigot." },
-        { title: "Group plants by how much they drink.", body: "Vegetables need water far more often than shrubs. Give each group its own valve, so one schedule doesn't have to suit everything." },
-        { title: "Check your soil.", body: "It decides how far apart the emitters go. See the table below." },
-        { title: "Pick a type of drip for each bed.", body: "Soaker hoses and emitters suit small beds. Tubing and tape suit long rows." },
-        { title: "Enter your beds in the calculator above.", body: "Use one line per row of plants. In a wide bed, space lines 18 to 24 inches apart, or 9 to 12 inches in sandy soil." }
-      ],
-      links: [
-        { href: "/tools/drip-irrigation-kits#which-type", label: "Compare the types of drip" },
-        { href: "/tools/drip-irrigation-kits#how-to-install-drip", label: "How to install a drip kit" }
-      ]
-    },
-    {
-      id: "emitter-spacing",
-      eyebrow: "Reference",
-      title: "How far apart to space emitters",
-      table: {
-        headers: ["Plants", "Sandy soil", "Clay soil"],
-        rows: [
-          ["Vegetables and annual fruit", "6 to 10 inches", "8 to 12 inches"],
-          ["Perennial fruit", "12 inches", "24 inches"],
-          ["Trees and shrubs", "12 inches", "24 inches"]
-        ]
-      },
-      note: "The calculator assumes 12 inches. If you space emitters 6 inches apart, double the number it gives you."
-    },
-    {
-      id: "parts-list",
-      eyebrow: "Shopping List",
-      title: "Parts people forget",
-      bullets: [
-        "Pressure regulator. Use 25 psi for soaker hoses and emitters, or 10 to 12 psi for drip tape.",
-        "Filter. It's a must with well water, and a good idea with city water.",
-        "Backflow preventer, to keep garden water out of your drinking water.",
-        "Valves, if beds need different amounts of water.",
-        "End caps, barbs, and tees to join the lines.",
-        "A timer, if you want it to run without you."
-      ],
-      links: [{ href: "/systems/raised-bed-watering#hose-timers", label: "What to look for in a hose timer" }]
-    }
-  ],
 
-  "/calculators/mulch-calculator": [
-    {
-      id: "how-to-mulch",
-      eyebrow: "How To",
-      title: "How to mulch a garden bed",
-      effort: { difficulty: "Easy", time: "About an hour for a small bed", cost: "$$" },
-      steps: [
-        { title: "Weed first.", body: "Mulch stops new weeds from sprouting. It won't kill the ones already growing." },
-        { title: "Spread it 2 to 4 inches deep.", body: "Any thinner and weeds get through. Any thicker and less air reaches the soil." },
-        { title: "Leave a gap around stems.", body: "Mulch piled against a plant invites disease and pests. Keep it 6 inches away from tree trunks." },
-        { title: "Top it up as it breaks down.", body: "Check the depth first. You may only need a thin layer." }
-      ]
-    },
-    {
-      id: "which-mulch",
-      eyebrow: "Choosing",
-      title: "Which mulch to use",
-      table: {
-        headers: ["Mulch", "Best for", "Watch out for"],
-        rows: [
-          ["Wood chips or bark", "Trees, shrubs, and perennials", "Breaks down slowly, so it lasts"],
-          ["Straw", "Vegetable beds", "Buy weed-free straw"],
-          ["Compost", "Beds that need feeding", "Breaks down fast"],
-          ["Grass clippings", "Thin layers between rows", "Thick layers mat and block air"],
-          ["Stone or gravel", "Paths and unplanted areas", "Can heat the soil, and doesn't improve it"]
-        ]
-      },
-      links: [{ href: "/calculators/compost-calculator", label: "Work out how much compost to buy" }]
-    },
-    {
-      id: "why-mulch",
-      eyebrow: "Is It Worth It?",
-      title: "What mulch does for a garden",
-      bullets: [
-        "It slows drying, so you water less often and the soil stays more even.",
-        "It blocks light from weed seeds, which means far fewer weeds.",
-        "It keeps roots cooler in summer and protects them from sudden freezes.",
-        "Wood, straw, and compost improve the soil as they rot."
-      ],
-      note: "One downside is slugs, which like damp mulch. If they're a problem, keep the layer thin around seedlings.",
-      links: [{ href: "/diagnose/holes-in-leaves#slugs", label: "How to stop slugs" }]
-    }
-  ],
 
   "/systems/raised-bed-watering": [
     {

@@ -598,5 +598,66 @@ export const sources: Source[] = [
     title: "Neem Oil General Fact Sheet",
     updated: "March 2012",
     url: "http://npic.orst.edu/factsheets/neemgen.html"
+  },
+  {
+    id: "src-osu-compost",
+    organization: "Oregon State University Extension",
+    title: "How to Use Compost in Gardens and Landscapes",
+    updated: "2025",
+    url: "https://extension.oregonstate.edu/catalog/em-9308-how-use-compost-gardens-landscapes"
+  },
+  {
+    id: "src-umd-raised-beds",
+    organization: "University of Maryland Extension",
+    title: "Growing Vegetables in Raised Beds",
+    updated: "March 2026",
+    url: "https://extension.umd.edu/resource/growing-vegetables-raised-beds"
+  },
+  {
+    id: "src-sfg-mels-mix",
+    organization: "Square Foot Gardening Foundation",
+    title: "Mel's Mix Resources",
+    url: "https://squarefootgardening.org/mels-mix-resources/"
+  },
+  {
+    id: "src-ncsu-containers",
+    organization: "NC State Extension",
+    title: "Plants Grown in Containers",
+    updated: "February 2022",
+    url: "https://content.ces.ncsu.edu/extension-gardener-handbook/18-plants-grown-in-containers"
+  },
+  {
+    id: "src-psu-drip-run-time",
+    organization: "Penn State Extension",
+    title: "Determining How Long to Run Drip Irrigation Systems for Vegetables",
+    updated: "December 2025",
+    url: "https://extension.psu.edu/determining-how-long-to-run-drip-irrigation-systems-for-vegetables"
+  },
+  {
+    id: "src-dripdepot-tubing",
+    organization: "Drip Depot",
+    title: "Tubing Buying Guide",
+    url: "https://dripdepot.freshdesk.com/support/solutions/articles/11000042014-tubing-buying-guide"
+  },
+  {
+    id: "src-unh-when-to-plant",
+    organization: "University of New Hampshire Extension",
+    title: "Growing Vegetables: When to Plant Your Vegetable Garden (PDF)",
+    updated: "April 2016",
+    url: "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource007043_Rep10191.pdf"
+  },
+  {
+    id: "src-umd-when-to-plant",
+    organization: "University of Maryland Extension",
+    title: "When to Plant Vegetables",
+    updated: "December 2026",
+    url: "https://extension.umd.edu/resource/when-plant-vegetables"
+  },
+  {
+    id: "src-noaa-last-freeze",
+    organization: "NOAA Climate.gov",
+    title: "Interactive Map: Average Date of Last Spring Freeze Across the United States",
+    updated: "April 2025",
+    url: "https://www.climate.gov/news-features/understanding-climate/interactive-map-average-date-last-spring-freeze-across-united"
   }
 ];
