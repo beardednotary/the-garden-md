@@ -55,7 +55,7 @@ export const calculators: Calculator[] = [
     sources: ["src-clemson-drip", "src-umd-drip"],
     relatedContent: [
       { href: "/causes/underwatering", label: "Underwatering" },
-      { href: "/causes/overwatering", label: "Overwatering" },
+      { href: "/diagnose/soil-staying-wet#overwatering", label: "Overwatering" },
       { href: "/systems/planning-a-garden-irrigation-system", label: "Planning a garden irrigation system" }
     ]
   },

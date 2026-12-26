@@ -5,11 +5,12 @@ import { ContentImage } from "@/components/ContentImage";
 import { SidebarPanel } from "@/components/SidebarPanel";
 import { SectionHeading } from "@/components/SectionHeading";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbSchema";
-import { causes, getCause, getSolution, getSource, getTool, isDefined, siteUrl } from "@/lib/content";
+import { getCause, getSolution, getSource, getTool, isDefined, publishedCauses, siteUrl } from "@/lib/content";
+import { contentHref } from "@/lib/mergedPages";
 import { buildPageMetadata } from "@/lib/pageMetadata";
 
 export function generateStaticParams() {
-  return causes.map((entry) => ({ slug: entry.slug }));
+  return publishedCauses.map((entry) => ({ slug: entry.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -76,7 +77,7 @@ export default async function CausePage({ params }: { params: Promise<{ slug: st
               {relatedSolutions.map((solution) => (
                 <article key={solution.slug} className="border border-border bg-paper-light p-5 shadow-panel">
                   <h2 className="font-serif text-2xl text-green-dark">
-                    <Link href={`/solutions/${solution.slug}`} className="underline-offset-4 hover:underline">
+                    <Link href={contentHref(`/solutions/${solution.slug}`)} className="underline-offset-4 hover:underline">
                       {solution.name}
                     </Link>
                   </h2>

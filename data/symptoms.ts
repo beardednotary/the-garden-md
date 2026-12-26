@@ -163,37 +163,55 @@ export const symptoms: Symptom[] = [
     slug: "soil-staying-wet",
     name: "Soil staying wet",
     metaTitle: "Soil Staying Wet Too Long? Causes and Fixes",
-    questionTitle: "Why is my garden soil staying wet too long?",
+    questionTitle: "Why is my soil staying wet too long?",
     description:
-      "Soil that stays wet too long usually points to watering frequency, container drainage, or underlying soil structure.",
+      "Soil that stays wet for days is either getting too much water or draining too slowly. Test which one it is, then fix overwatered pots and soggy garden beds.",
     quickAnswer:
-      "If the soil remains soggy for days, do not keep watering on schedule. Confirm drainage first.",
-    aliases: ["Wet soil", "Soggy soil"],
+      "Soil stays wet when water goes in faster than it can drain or dry out. Stop watering first. Then check the pot's drainage hole, or run a simple drainage test in the garden.",
+    aliases: ["Soggy soil", "Soil too wet", "Overwatered plant", "Poor drainage"],
     bodyArea: "Root zone",
     urgency: "Medium",
     commonCauses: ["poor-drainage", "overwatering"],
     relatedSymptoms: ["yellow-leaves", "wilting"],
     recommendedTools: ["soil-moisture-meters", "raised-bed-tools"],
     fieldCheck:
-      "Check both the surface and deeper soil. Some beds crust on top while staying wet below.",
+      "Check below the surface as well as on top. Push a finger or a wooden stick a few inches down. Soil can look dry on top and still be wet around the roots.",
     firstSteps: [
-      "Pause watering and measure how quickly the soil actually dries.",
-      "Check drainage holes, grade, and low spots.",
-      "Switch to slower watering methods if runoff and pooling happen together."
+      "Stop watering until you know how fast the soil dries.",
+      "For a pot, check the drainage hole and empty the saucer.",
+      "For a garden bed, look for low spots, hard-packed soil, and downspouts that empty nearby."
     ],
     patterns: [
       {
-        observation: "Wet for several days after rain",
-        likelyCause: "Poor drainage",
-        checkFirst: "Check site grade and soil structure"
+        observation: "A pot stays wet for days after watering",
+        likelyCause: "Overwatering or a blocked drainage hole",
+        checkFirst: "Check the hole and the saucer"
       },
       {
-        observation: "Wet only after frequent irrigation",
-        likelyCause: "Overwatering",
-        checkFirst: "Review schedule and duration"
+        observation: "A garden bed stays wet for days after rain",
+        likelyCause: "Poor drainage",
+        checkFirst: "Dig a test hole and time how fast it drains"
+      },
+      {
+        observation: "Soil is only wet after you water",
+        likelyCause: "Watering too often",
+        checkFirst: "Check the soil two inches down before each watering"
+      },
+      {
+        observation: "Water pools on the surface",
+        likelyCause: "Compacted soil, heavy clay, or a low spot",
+        checkFirst: "Push a stiff wire into the soil when it's moist"
       }
     ],
-    sources: ["src-umd-soil-drainage", "src-umd-overwatered"]
+    sources: [
+      "src-umd-soil-drainage",
+      "src-umd-soil-problems",
+      "src-umd-overwatered",
+      "src-umd-root-rots",
+      "src-umd-indoor-watering",
+      "src-clemson-indoor-watering",
+      "src-clemson-repotting"
+    ]
   },
   {
     slug: "white-powder-on-leaves",
@@ -471,66 +489,101 @@ export const symptoms: Symptom[] = [
     metaTitle: "Roots Growing Out of the Pot: What to Do",
     questionTitle: "Why are roots growing out of my plant's pot?",
     description:
-      "Roots visible at the drainage holes or circling the soil surface usually mean the plant has outgrown its container and is root-bound.",
+      "Roots coming out of the drainage holes usually mean a plant is root-bound. See how to confirm it, when to repot, and how to do it step by step.",
     quickAnswer:
-      "If water runs straight through the pot without soaking in, the plant likely needs a bigger container.",
-    aliases: ["Root bound plant", "Roots coming out of drainage holes", "Plant outgrew its pot"],
+      "Roots coming out of the drainage holes usually mean the plant has filled its pot. Slide it out to check. If the roots form a solid mass, move it to a pot 1 to 2 inches wider in spring or summer.",
+    aliases: ["Root-bound plant", "Pot-bound plant", "Roots coming out of drainage holes", "Plant outgrew its pot"],
     bodyArea: "Root zone",
     urgency: "Low",
     commonCauses: ["root-bound"],
     relatedSymptoms: ["wilting", "yellow-leaves"],
     recommendedTools: ["soil-moisture-meters"],
     fieldCheck:
-      "Gently slide the plant out of its pot if possible. Roots densely circling the outside of the root ball confirm it's root-bound rather than a watering or light issue.",
+      "Gently slide the plant out of its pot. Roots packed into a solid mass, or circling the outside of the root ball, confirm it's root-bound.",
     firstSteps: [
-      "Check the drainage holes and soil surface for visible circling roots.",
-      "Note how long it's been since the plant was last repotted.",
-      "Water on a normal schedule and see whether water is absorbed or runs straight through."
+      "Look at the drainage holes and the soil surface for roots.",
+      "Water the plant and watch. If water runs straight through, the roots may have filled the pot.",
+      "Think back to the last repotting. Fast growers can fill a pot in a year."
     ],
     patterns: [
       {
-        observation: "Roots visible at drainage holes or soil surface",
-        likelyCause: "Root-bound plant that has outgrown its pot",
-        checkFirst: "Check how long since the last repotting"
+        observation: "Roots coming out of the drainage holes",
+        likelyCause: "The plant has filled its pot",
+        checkFirst: "Slide it out and look at the root ball"
       },
       {
-        observation: "Water runs straight through without soaking in",
-        likelyCause: "Root mass has displaced most of the soil",
-        checkFirst: "Slide the plant out of its pot to inspect the roots"
+        observation: "Water runs straight through the pot",
+        likelyCause: "Roots are packed too tightly to soak it up",
+        checkFirst: "Check whether the middle of the root ball is dry"
+      },
+      {
+        observation: "The plant wilts soon after watering",
+        likelyCause: "Root-bound, or the roots are damaged",
+        checkFirst: "Look for a solid mass of roots, or soft brown ones"
       }
     ],
-    sources: ["src-umd-pot-bound", "src-clemson-repotting"]
+    sources: [
+      "src-umd-pot-bound",
+      "src-umd-repotting",
+      "src-clemson-repotting",
+      "src-umd-indoor-watering",
+      "src-umd-root-rots"
+    ]
   },
   {
     slug: "stippled-or-webbed-leaves",
     name: "Stippled or webbed leaves",
-    metaTitle: "Stippled Leaves or Webbing? Check for Mites",
-    questionTitle: "Why do my plant's leaves have tiny light spots or webbing?",
+    metaTitle: "Stippled Leaves: Causes, Webbing and Fixes",
+    questionTitle: "What causes stippled leaves or webbing on plants?",
     description:
-      "Fine, light-colored speckling on leaves, especially with webbing between leaves or stems, points to spider mites rather than a nutrient or watering problem.",
+      "Stippled leaves have fine pale dots where tiny pests have fed. Webbing points to spider mites. Learn to tell mites from thrips and lace bugs, then treat them.",
     quickAnswer:
-      "Check the undersides of leaves and tap a leaf over white paper to look for tiny moving specks before treating anything else.",
-    aliases: ["Tiny webs on plant", "Speckled leaves", "Dusty-looking leaves"],
+      "Stippling is a scatter of tiny pale dots left by pests feeding on the leaf. If there's fine webbing too, it's spider mites. If there are dark specks instead, look for thrips or lace bugs.",
+    aliases: ["Stippling on leaves", "Speckled leaves", "Tiny webs on plant", "Dusty-looking leaves"],
     bodyArea: "Leaf",
     urgency: "Medium",
     commonCauses: ["spider-mites"],
     relatedSymptoms: ["curling-leaves", "yellow-leaves"],
     recommendedTools: ["neem-oil"],
     fieldCheck:
-      "Hold a plain white sheet of paper under a leaf and tap it firmly. Tiny specks that start moving on the paper confirm spider mites.",
+      "Hold a plain white sheet of paper under a leaf and tap it firmly. Tiny specks that start moving are likely mites. They may already have left by the time you notice the damage, so find live ones before you treat.",
     firstSteps: [
-      "Inspect the undersides of leaves and any webbing between leaves or stems.",
-      "Isolate the plant from others while you confirm and treat, since mites spread easily.",
-      "Increase humidity around the plant, since mites thrive in dry air."
+      "Look at the undersides of the leaves, with a magnifying lens if you have one. That's where most of these pests feed.",
+      "Move a houseplant away from the others while you check, so nothing on it can spread.",
+      "Feel the soil. Plants that are short of water suffer the worst mite damage."
     ],
     patterns: [
       {
-        observation: "Fine light stippling with visible webbing",
+        observation: "Pale dots with fine webbing",
         likelyCause: "Spider mites",
-        checkFirst: "Tap a leaf over white paper to check for moving specks"
+        checkFirst: "Tap a leaf over white paper and look for moving specks"
+      },
+      {
+        observation: "Silvery patches with small dark, tar-like specks",
+        likelyCause: "Thrips",
+        checkFirst: "Look for tiny, slender insects near the damage"
+      },
+      {
+        observation: "Pale dots on azalea, rhododendron, or pieris",
+        likelyCause: "Lace bugs",
+        checkFirst: "Look under the leaves for lacy-winged insects and dark specks"
+      },
+      {
+        observation: "Pale dots, and insects that jump or run sideways",
+        likelyCause: "Leafhoppers",
+        checkFirst: "Look for wedge-shaped insects and pale shed skins under the leaves"
       }
     ],
-    sources: ["src-uc-spider-mites", "src-umn-spider-mites", "src-umd-mites"]
+    sources: [
+      "src-uc-spider-mites",
+      "src-umn-spider-mites",
+      "src-umd-mites",
+      "src-clemson-houseplant-insects",
+      "src-umd-thrips",
+      "src-uc-lace-bugs",
+      "src-umd-lace-bugs",
+      "src-uc-leafhoppers"
+    ]
   },
   {
     slug: "small-flies-around-soil",
@@ -567,37 +620,64 @@ export const symptoms: Symptom[] = [
     slug: "sticky-residue-or-cottony-spots",
     name: "Sticky residue or cottony spots",
     metaTitle: "Sticky Leaves or White Cottony Spots on Plants",
-    questionTitle: "What are the sticky spots or cottony bumps on my plant?",
+    questionTitle: "Why are my plant's leaves sticky or covered in cottony spots?",
     description:
-      "Cottony white masses in leaf joints or small waxy bumps on stems, often paired with a sticky residue on and around the plant, point to mealybugs or scale.",
+      "Sticky leaves and white cottony spots usually mean mealybugs, scale, or another sap-feeding insect. See how to tell them apart and get rid of them.",
     quickAnswer:
-      "Check leaf joints and stems closely for cottony clusters or small bumps before assuming it's dirt or damage.",
-    aliases: ["White fuzzy spots on plant", "Sticky leaves houseplant", "Brown bumps on stem"],
+      "Sticky leaves usually mean an insect is feeding on the plant's sap. White, cottony clumps are most likely mealybugs. Small brown bumps that don't move are most likely scale.",
+    aliases: ["Sticky leaves on a houseplant", "White fuzzy spots on plant", "Cotton-like substance on plants", "Brown bumps on stem"],
     bodyArea: "Stem",
     urgency: "Medium",
     commonCauses: ["mealybugs-or-scale"],
     relatedSymptoms: ["curling-leaves", "yellow-leaves"],
     recommendedTools: ["neem-oil"],
     fieldCheck:
-      "Look closely at leaf joints and along stems. Cottony clusters that don't rub off easily, or small brown waxy bumps, confirm mealybugs or scale rather than dirt or disease.",
+      "Look closely at the leaf joints and along the stems. Then try lifting a bump with your fingernail. Dirt wipes away, while scale comes off as a small waxy disc or dome.",
     firstSteps: [
-      "Isolate the plant from others while you confirm and treat.",
-      "Wipe visible pests off with a cotton swab dipped in rubbing alcohol before spraying anything.",
-      "Check new plants closely before placing them near this one, since this is a common way infestations spread."
+      "Move the plant away from others while you check and treat it.",
+      "Look for the insect, not just the residue. Check leaf joints, stems, and the undersides of leaves.",
+      "Check the plants that were sitting next to it, and anything you bought recently."
     ],
     patterns: [
       {
-        observation: "Cottony white masses in leaf joints",
+        observation: "White, cottony clumps where leaves meet stems",
         likelyCause: "Mealybugs",
-        checkFirst: "Check leaf joints and the undersides of leaves"
+        checkFirst: "Check leaf joints, undersides, and stems near the soil"
       },
       {
-        observation: "Small waxy brown bumps on stems that don't rub off",
-        likelyCause: "Scale",
-        checkFirst: "Inspect stems closely for raised bumps"
+        observation: "Rounded brown bumps and sticky leaves",
+        likelyCause: "Soft scale",
+        checkFirst: "Look along stems and leaf veins"
+      },
+      {
+        observation: "Flat bumps, but nothing sticky",
+        likelyCause: "Armored scale",
+        checkFirst: "Lift the cover with a fingernail to find the insect below"
+      },
+      {
+        observation: "Sticky leaves and small, soft insects on new growth",
+        likelyCause: "Aphids",
+        checkFirst: "Check shoot tips and the undersides of leaves"
+      },
+      {
+        observation: "Tiny white insects that fly up when you touch the plant",
+        likelyCause: "Whiteflies",
+        checkFirst: "Check the undersides of lower leaves"
+      },
+      {
+        observation: "Black, soot-like film on the leaves",
+        likelyCause: "Sooty mold growing on sticky residue",
+        checkFirst: "Find the insect making the residue"
       }
     ],
-    sources: ["src-uc-mealybugs", "src-uc-scales", "src-clemson-houseplant-insects"]
+    sources: [
+      "src-uc-mealybugs",
+      "src-umd-mealybugs",
+      "src-uc-scales",
+      "src-umd-scale",
+      "src-clemson-houseplant-insects",
+      "src-uc-sooty-mold"
+    ]
   },
   {
     slug: "sudden-leaf-drop",

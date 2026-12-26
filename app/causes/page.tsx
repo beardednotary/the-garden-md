@@ -1,6 +1,6 @@
 import { CardGrid } from "@/components/CardGrid";
 import { SectionHeading } from "@/components/SectionHeading";
-import { causes } from "@/lib/content";
+import { publishedCauses } from "@/lib/content";
 import { buildPageMetadata } from "@/lib/pageMetadata";
 
 export const metadata = buildPageMetadata({
@@ -19,7 +19,7 @@ export default function CausesIndexPage() {
         description="Each cause page covers how to confirm it, what it typically affects, and the simplest fix to try first."
       />
       <CardGrid
-        items={causes.map((entry) => ({
+        items={publishedCauses.map((entry) => ({
           href: `/causes/${entry.slug}`,
           title: entry.name,
           description: entry.description,

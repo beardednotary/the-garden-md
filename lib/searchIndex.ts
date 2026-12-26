@@ -1,4 +1,5 @@
 import { calculators, causes, plants, solutions, symptoms, systems, tools } from "@/lib/content";
+import { contentHref } from "@/lib/mergedPages";
 
 export type SearchEntry = {
   href: string;
@@ -20,7 +21,7 @@ function buildIndex(): SearchEntry[] {
   }
   for (const entry of causes) {
     entries.push({
-      href: `/causes/${entry.slug}`,
+      href: contentHref(`/causes/${entry.slug}`),
       title: entry.name,
       category: "Cause",
       keywords: [entry.name, entry.description].join(" ").toLowerCase()
@@ -28,7 +29,7 @@ function buildIndex(): SearchEntry[] {
   }
   for (const entry of solutions) {
     entries.push({
-      href: `/solutions/${entry.slug}`,
+      href: contentHref(`/solutions/${entry.slug}`),
       title: entry.name,
       category: "Solution",
       keywords: [entry.name, entry.summary].join(" ").toLowerCase()

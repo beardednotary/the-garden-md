@@ -5,11 +5,11 @@ import { FieldNote } from "@/components/FieldNote";
 import { SidebarPanel } from "@/components/SidebarPanel";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbSchema";
-import { getSolution, getSource, getTool, isDefined, siteUrl, solutions } from "@/lib/content";
+import { getSolution, getSource, getTool, isDefined, publishedSolutions, siteUrl } from "@/lib/content";
 import { buildPageMetadata } from "@/lib/pageMetadata";
 
 export function generateStaticParams() {
-  return solutions.map((entry) => ({ slug: entry.slug }));
+  return publishedSolutions.map((entry) => ({ slug: entry.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

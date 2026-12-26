@@ -1,6 +1,6 @@
 import { CardGrid } from "@/components/CardGrid";
 import { SectionHeading } from "@/components/SectionHeading";
-import { solutions } from "@/lib/content";
+import { publishedSolutions } from "@/lib/content";
 import { buildPageMetadata } from "@/lib/pageMetadata";
 
 export const metadata = buildPageMetadata({
@@ -19,7 +19,7 @@ export default function SolutionsIndexPage() {
         description="Each solution lists difficulty, time, and cost up front, along with the tools it actually requires."
       />
       <CardGrid
-        items={solutions.map((entry) => ({
+        items={publishedSolutions.map((entry) => ({
           href: `/solutions/${entry.slug}`,
           title: entry.name,
           description: entry.summary,

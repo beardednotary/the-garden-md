@@ -50,6 +50,22 @@ export type Symptom = {
   video?: VideoEmbed;
 };
 
+/** One section of a full symptom guide. Set only the parts the section needs. */
+export type GuideSection = {
+  /** Page anchor. lib/mergedPages.ts redirects old pages to these, so change both together. */
+  id: string;
+  eyebrow: string;
+  title: string;
+  effort?: { difficulty: string; time: string; cost: string };
+  paragraphs?: string[];
+  /** First cell of each row is its label. */
+  table?: { headers: string[]; rows: string[][] };
+  steps?: Array<{ title: string; body: string }>;
+  bullets?: string[];
+  note?: string;
+  links?: Array<{ href: string; label: string }>;
+};
+
 export type Cause = {
   slug: string;
   name: string;

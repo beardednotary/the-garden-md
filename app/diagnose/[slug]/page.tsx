@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ContentImageGallery } from "@/components/ContentImage";
 import { FieldNote } from "@/components/FieldNote";
+import { GuideSections } from "@/components/GuideSections";
 import { QuickTable } from "@/components/QuickTable";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SidebarPanel } from "@/components/SidebarPanel";
@@ -10,7 +11,8 @@ import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { EmailCapture } from "@/components/EmailCapture";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { getLastModifiedDate } from "@/lib/lastModified";
-import { getCause, getSource, getSymptom, isDefined, siteUrl, symptoms, tools } from "@/lib/content";
+import { getCause, getGuide, getSource, getSymptom, isDefined, siteUrl, symptoms, tools } from "@/lib/content";
+import { contentHref } from "@/lib/mergedPages";
 import { buildPageMetadata } from "@/lib/pageMetadata";
 
 export function generateStaticParams() {
@@ -43,9 +45,10 @@ export default async function SymptomPage({ params }: { params: Promise<{ slug: 
 
   const likelyCauses = symptom.commonCauses.map((causeSlug) => getCause(causeSlug)).filter(isDefined);
 
+  const guide = getGuide(symptom.slug);
   const relevantTools = tools.filter((entry) => symptom.recommendedTools.includes(entry.slug));
   const relatedSources = symptom.sources.map((id) => getSource(id)).filter(isDefined);
-  const lastModified = getLastModifiedDate("data/symptoms.ts");
+  const lastModified = getLastModifiedDate("data/symptoms.ts", "data/guides.ts");
   const updatedDateLabel = lastModified.toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
@@ -85,7 +88,7 @@ export default async function SymptomPage({ params }: { params: Promise<{ slug: 
       <Breadcrumbs items={breadcrumbItems} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <div className="mt-5 grid gap-10 lg:grid-cols-[minmax(0,760px)_320px]">
-        <article>
+        <article className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-dark">Diagnostic Guide</p>
           <h1 className="mt-3 font-serif text-4xl text-green-dark md:text-5xl">{symptom.questionTitle ?? symptom.name}</h1>
           <p className="mt-4 text-lg text-muted">{symptom.quickAnswer}</p>
@@ -129,14 +132,16 @@ export default async function SymptomPage({ params }: { params: Promise<{ slug: 
             </ul>
           </section>
 
-          {likelyCauses.length > 0 && (
+          <GuideSections sections={guide} />
+
+          {guide.length === 0 && likelyCauses.length > 0 && (
             <section className="mt-10">
               <SectionHeading eyebrow="Likely Causes" title="Most likely causes to check first" />
               <div className="space-y-4">
                 {likelyCauses.map((cause) => (
                   <article key={cause.slug} className="border border-border bg-paper-light p-5 shadow-panel">
                     <h2 className="font-serif text-2xl text-green-dark">
-                      <Link href={`/causes/${cause.slug}`} className="underline-offset-4 hover:underline">
+                      <Link href={contentHref(`/causes/${cause.slug}`)} className="underline-offset-4 hover:underline">
                         {cause.name}
                       </Link>
                     </h2>

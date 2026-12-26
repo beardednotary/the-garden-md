@@ -321,5 +321,74 @@ export const sources: Source[] = [
     organization: "University of California IPM",
     title: "Black Spot",
     url: "https://ipm.ucanr.edu/home-and-landscape/black-spot/"
+  },
+  {
+    id: "src-umd-thrips",
+    organization: "University of Maryland Extension",
+    title: "Thrips in Home Gardens",
+    updated: "March 2026",
+    url: "https://extension.umd.edu/resource/thrips-home-gardens"
+  },
+  {
+    id: "src-umd-lace-bugs",
+    organization: "University of Maryland Extension",
+    title: "Lace Bugs on Trees and Shrubs",
+    updated: "October 2024",
+    url: "https://extension.umd.edu/resource/lace-bugs-trees-and-shrubs"
+  },
+  {
+    id: "src-umd-mealybugs",
+    organization: "University of Maryland Extension",
+    title: "Mealybugs on Indoor Plants",
+    updated: "October 2024",
+    url: "https://extension.umd.edu/resource/mealybugs-indoor-plants"
+  },
+  {
+    id: "src-umd-scale",
+    organization: "University of Maryland Extension",
+    title: "Scale Insects on Indoor Plants",
+    updated: "October 2024",
+    url: "https://extension.umd.edu/resource/scale-insects-indoor-plants"
+  },
+  {
+    id: "src-umd-indoor-watering",
+    organization: "University of Maryland Extension",
+    title: "Watering Indoor Plants",
+    updated: "March 2023",
+    url: "https://extension.umd.edu/resource/watering-indoor-plants"
+  },
+  {
+    id: "src-umd-root-rots",
+    organization: "University of Maryland Extension",
+    title: "Root Rots of Indoor Plants",
+    updated: "March 2023",
+    url: "https://extension.umd.edu/resource/root-rots-indoor-plants"
+  },
+  {
+    id: "src-umd-soil-problems",
+    organization: "University of Maryland Extension",
+    title: "Common Soil Problems",
+    updated: "December 2026",
+    url: "https://extension.umd.edu/resource/common-soil-problems"
+  },
+  {
+    id: "src-uc-lace-bugs",
+    organization: "University of California IPM",
+    title: "Lace Bugs",
+    updated: "March 2014",
+    url: "https://ipm.ucanr.edu/home-and-landscape/lace-bugs/"
+  },
+  {
+    id: "src-uc-leafhoppers",
+    organization: "University of California IPM",
+    title: "Leafhoppers",
+    url: "https://ipm.ucanr.edu/home-and-landscape/leafhoppers/"
+  },
+  {
+    id: "src-uc-sooty-mold",
+    organization: "University of California IPM",
+    title: "Sooty Mold",
+    updated: "September 2020",
+    url: "https://ipm.ucanr.edu/home-and-landscape/sooty-mold/"
   }
 ];

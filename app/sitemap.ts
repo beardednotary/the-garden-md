@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getLastModifiedDate } from "@/lib/lastModified";
-import { calculators, causes, plants, siteUrl, solutions, symptoms, systems, tools } from "@/lib/content";
+import { calculators, plants, publishedCauses, publishedSolutions, siteUrl, symptoms, systems, tools } from "@/lib/content";
 
 const staticRoutes = [
   { path: "", file: "app/page.tsx" },
@@ -20,14 +20,14 @@ const staticRoutes = [
   { path: "/terms", file: "app/terms/page.tsx" }
 ];
 
-const entityGroups: Array<{ items: Array<{ slug: string }>; prefix: string; file: string }> = [
-  { items: symptoms, prefix: "/diagnose", file: "data/symptoms.ts" },
-  { items: causes, prefix: "/causes", file: "data/causes.ts" },
-  { items: solutions, prefix: "/solutions", file: "data/solutions.ts" },
-  { items: calculators, prefix: "/calculators", file: "data/calculators.ts" },
-  { items: systems, prefix: "/systems", file: "data/systems.ts" },
-  { items: tools, prefix: "/tools", file: "data/tools.ts" },
-  { items: plants, prefix: "/plants", file: "data/plants.ts" }
+const entityGroups: Array<{ items: Array<{ slug: string }>; prefix: string; files: string[] }> = [
+  { items: symptoms, prefix: "/diagnose", files: ["data/symptoms.ts", "data/guides.ts"] },
+  { items: publishedCauses, prefix: "/causes", files: ["data/causes.ts"] },
+  { items: publishedSolutions, prefix: "/solutions", files: ["data/solutions.ts"] },
+  { items: calculators, prefix: "/calculators", files: ["data/calculators.ts"] },
+  { items: systems, prefix: "/systems", files: ["data/systems.ts"] },
+  { items: tools, prefix: "/tools", files: ["data/tools.ts"] },
+  { items: plants, prefix: "/plants", files: ["data/plants.ts"] }
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -36,8 +36,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: getLastModifiedDate(file)
   }));
 
-  const entityEntries = entityGroups.flatMap(({ items, prefix, file }) => {
-    const lastModified = getLastModifiedDate(file);
+  const entityEntries = entityGroups.flatMap(({ items, prefix, files }) => {
+    const lastModified = getLastModifiedDate(...files);
     return items.map((entry) => ({
       url: `${siteUrl}${prefix}/${entry.slug}`,
       lastModified

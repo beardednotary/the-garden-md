@@ -27,7 +27,7 @@ export const tools: ToolEntry[] = [
     relatedContent: [
       { href: "/diagnose/wilting", label: "Wilting" },
       { href: "/diagnose/yellow-leaves", label: "Yellow leaves" },
-      { href: "/causes/overwatering", label: "Overwatering" }
+      { href: "/diagnose/soil-staying-wet#overwatering", label: "Overwatering" }
     ]
   },
   {

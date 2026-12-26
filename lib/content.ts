@@ -1,11 +1,13 @@
 import { calculators } from "@/data/calculators";
 import { causes } from "@/data/causes";
+import { guides } from "@/data/guides";
 import { plants } from "@/data/plants";
 import { solutions } from "@/data/solutions";
 import { sources } from "@/data/sources";
 import { symptoms } from "@/data/symptoms";
 import { systems } from "@/data/systems";
 import { tools } from "@/data/tools";
+import { isMerged } from "@/lib/mergedPages";
 
 export {
   calculators,
@@ -22,6 +24,14 @@ export const siteUrl = "https://thegardenmd.com";
 
 export function isDefined<T>(value: T | undefined): value is T {
   return value !== undefined;
+}
+
+/** Causes and solutions that still have their own page. Merged ones redirect to a symptom guide. */
+export const publishedCauses = causes.filter((entry) => !isMerged(`/causes/${entry.slug}`));
+export const publishedSolutions = solutions.filter((entry) => !isMerged(`/solutions/${entry.slug}`));
+
+export function getGuide(symptomSlug: string) {
+  return guides[symptomSlug] ?? [];
 }
 
 export function getSymptom(slug: string) {
