@@ -1,8 +1,11 @@
-export const metadata = {
-  title: "About",
+import { buildPageMetadata } from "@/lib/pageMetadata";
+
+export const metadata = buildPageMetadata({
+  title: "About GardenMD",
   description: "Who writes GardenMD and why the site leans on cited university extension research instead of personal opinion.",
-  alternates: { canonical: "/about" }
-};
+  path: "/about",
+  absoluteTitle: true
+});
 
 export default function AboutPage() {
   return (

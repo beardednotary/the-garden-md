@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { SidebarPanel } from "@/components/SidebarPanel";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { getSystem, getTool, isDefined, siteUrl, systems } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/pageMetadata";
 
 export function generateStaticParams() {
   return systems.map((entry) => ({ slug: entry.slug }));
@@ -13,7 +14,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const system = getSystem(slug);
   return system
-    ? { title: system.name, description: system.summary, alternates: { canonical: `/systems/${system.slug}` } }
+    ? buildPageMetadata({
+        title: system.metaTitle,
+        description: system.summary,
+        path: `/systems/${system.slug}`,
+        type: "article"
+      })
     : {};
 }
 

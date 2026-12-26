@@ -6,6 +6,7 @@ import { FieldNote } from "@/components/FieldNote";
 import { SidebarPanel } from "@/components/SidebarPanel";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { tools, getTool, getSource, isDefined, siteUrl } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/pageMetadata";
 
 export function generateStaticParams() {
   return tools.map((entry) => ({ slug: entry.slug }));
@@ -15,7 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const tool = getTool(slug);
   return tool
-    ? { title: tool.name, description: tool.description, alternates: { canonical: `/tools/${tool.slug}` } }
+    ? buildPageMetadata({
+        title: tool.metaTitle,
+        description: tool.description,
+        path: `/tools/${tool.slug}`,
+        type: "article"
+      })
     : {};
 }
 
@@ -78,7 +84,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                     <span key={source.id}>
                       {index > 0 ? ", " : ""}
                       <a href={source.url} className="underline-offset-4 hover:underline">
-                        {source.organization}
+                        {source.organization}: {source.title}
                       </a>
                     </span>
                   ))}

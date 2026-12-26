@@ -1,8 +1,10 @@
-export const metadata = {
+import { buildPageMetadata } from "@/lib/pageMetadata";
+
+export const metadata = buildPageMetadata({
   title: "Affiliate Disclosure",
   description: "How GardenMD uses Amazon Associates links and how that does or doesn't affect what's recommended.",
-  alternates: { canonical: "/affiliate-disclosure" }
-};
+  path: "/affiliate-disclosure"
+});
 
 export default function AffiliateDisclosurePage() {
   return (

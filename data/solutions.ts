@@ -4,6 +4,7 @@ export const solutions: Solution[] = [
   {
     slug: "correct-underwatering",
     name: "Correct underwatering",
+    metaTitle: "How to Fix an Underwatered Plant",
     difficulty: "Easy",
     time: "15 minutes to assess, a few days to confirm",
     cost: "$",
@@ -16,11 +17,12 @@ export const solutions: Solution[] = [
     ],
     requiredTools: ["soil-moisture-meters", "hose-timers"],
     helpsWith: ["wilting", "curling-leaves"],
-    sources: ["src-pennstate-watering"]
+    sources: ["src-umn-watering-vegetables", "src-umd-drought-indoor"]
   },
   {
     slug: "correct-overwatering",
     name: "Correct overwatering",
+    metaTitle: "How to Fix an Overwatered Plant",
     difficulty: "Easy",
     time: "20 minutes to assess, several days to confirm",
     cost: "$",
@@ -33,11 +35,12 @@ export const solutions: Solution[] = [
     ],
     requiredTools: ["soil-moisture-meters"],
     helpsWith: ["yellow-leaves", "wilting", "soil-staying-wet"],
-    sources: ["src-pennstate-watering"]
+    sources: ["src-umd-overwatered", "src-clemson-indoor-watering"]
   },
   {
     slug: "improve-soil-drainage",
     name: "Improve soil drainage",
+    metaTitle: "How to Improve Soil Drainage in a Garden Bed",
     difficulty: "Moderate",
     time: "1 to 2 hours",
     cost: "$$",
@@ -50,11 +53,12 @@ export const solutions: Solution[] = [
     ],
     requiredTools: ["raised-bed-tools"],
     helpsWith: ["soil-staying-wet", "yellow-leaves"],
-    sources: ["src-pennstate-watering"]
+    sources: ["src-umd-soil-drainage"]
   },
   {
     slug: "install-drip-irrigation",
     name: "Install drip irrigation",
+    metaTitle: "How to Install Drip Irrigation in a Garden Bed",
     difficulty: "Easy",
     time: "2 hours",
     cost: "$$",
@@ -67,11 +71,12 @@ export const solutions: Solution[] = [
     ],
     requiredTools: ["hose-timers", "drip-irrigation-kits"],
     helpsWith: ["wilting", "soil-staying-wet"],
-    sources: ["src-pennstate-watering"]
+    sources: ["src-clemson-drip", "src-umd-drip"]
   },
   {
     slug: "improve-airflow",
     name: "Improve airflow",
+    metaTitle: "How to Improve Airflow Around Plants",
     difficulty: "Easy",
     time: "30 to 60 minutes",
     cost: "$",
@@ -84,11 +89,12 @@ export const solutions: Solution[] = [
     ],
     requiredTools: ["bypass-pruners"],
     helpsWith: ["white-powder-on-leaves", "curling-leaves", "black-spot-on-leaves"],
-    sources: ["src-ucipm-powdery-mildew"]
+    sources: ["src-uc-mildew-ornamentals", "src-uc-black-spot"]
   },
   {
     slug: "spray-neem-oil",
     name: "Spray neem oil",
+    metaTitle: "How to Use Neem Oil on Plants",
     difficulty: "Easy",
     time: "20 minutes plus repeat applications",
     cost: "$",
@@ -101,28 +107,30 @@ export const solutions: Solution[] = [
     ],
     requiredTools: ["neem-oil"],
     helpsWith: ["white-powder-on-leaves", "holes-in-leaves", "curling-leaves", "black-spot-on-leaves"],
-    sources: ["src-ucipm-powdery-mildew"]
+    sources: ["src-uc-mildew-vegetables", "src-uc-aphids"]
   },
   {
     slug: "test-garden-soil",
     name: "Test garden soil",
+    metaTitle: "How to Test Your Garden Soil",
     difficulty: "Easy",
     time: "15 minutes plus lab turnaround if used",
     cost: "$ to $$",
     summary:
       "A soil test helps separate nutrient guesses from actual nutrient problems.",
     steps: [
-      "Collect samples from the root zone rather than only the surface.",
-      "Avoid sampling immediately after fertilizing.",
+      "Take 10 to 12 small samples from around the bed, 6 to 8 inches deep, and mix them together.",
+      "Test in spring before planting, or in fall after harvest.",
       "Use the results to guide future amendments instead of reacting to one symptom."
     ],
     requiredTools: ["raised-bed-tools", "soil-test-kits"],
     helpsWith: ["yellow-leaves", "plants-not-producing-fruit"],
-    sources: ["src-umn-nutrients"]
+    sources: ["src-umd-soil-testing", "src-umn-soil-testing"]
   },
   {
     slug: "mulch-a-garden-bed",
     name: "Mulch a garden bed",
+    metaTitle: "How to Mulch a Garden Bed",
     difficulty: "Easy",
     time: "1 hour",
     cost: "$$",
@@ -135,28 +143,31 @@ export const solutions: Solution[] = [
     ],
     requiredTools: ["raised-bed-tools"],
     helpsWith: ["wilting"],
-    sources: ["src-pennstate-watering"]
+    sources: ["src-umn-mulching"]
   },
   {
     slug: "protect-plants-with-netting",
     name: "Protect plants with netting",
+    metaTitle: "How to Protect Plants with Garden Netting",
     difficulty: "Easy",
     time: "30 minutes",
     cost: "$$",
     summary:
-      "Netting helps reduce some pest pressure and physical damage when used with proper support.",
+      "Fine insect mesh can keep many chewing pests off a crop, as long as it goes on early, sits on a frame, and is sealed at the edges.",
     steps: [
-      "Support the netting so it does not abrade foliage.",
+      "Choose fine insect mesh for insects. Bird netting has holes too wide to stop them.",
+      "Cover the crop soon after planting, over hoops or a frame so the mesh does not rub the leaves.",
       "Secure the edges well enough to keep pests from slipping underneath.",
       "Remove or adjust as plants flower if pollinator access is needed."
     ],
     requiredTools: ["garden-netting"],
     helpsWith: ["holes-in-leaves"],
-    sources: ["src-pennstate-watering"]
+    sources: ["src-umd-row-cover"]
   },
   {
     slug: "improve-pollination-and-fruit-set",
     name: "Improve pollination and fruit set",
+    metaTitle: "How to Stop Blossom Drop and Get More Fruit",
     difficulty: "Easy",
     time: "Ongoing during bloom",
     cost: "$",
@@ -169,11 +180,12 @@ export const solutions: Solution[] = [
     ],
     requiredTools: ["soil-moisture-meters"],
     helpsWith: ["plants-not-producing-fruit"],
-    sources: ["src-pennstate-watering"]
+    sources: ["src-umd-fruit-set"]
   },
   {
     slug: "water-consistently-during-fruiting",
     name: "Water consistently during fruiting",
+    metaTitle: "How to Prevent Blossom End Rot",
     difficulty: "Easy",
     time: "Ongoing during fruit development",
     cost: "$",
@@ -186,11 +198,12 @@ export const solutions: Solution[] = [
     ],
     requiredTools: ["soil-moisture-meters", "drip-irrigation-kits"],
     helpsWith: ["blossom-end-rot"],
-    sources: ["src-pennstate-watering"]
+    sources: ["src-umd-blossom-end-rot", "src-umn-tomato-disorders"]
   },
   {
     slug: "reduce-leaf-scorch",
     name: "Reduce leaf scorch",
+    metaTitle: "How to Prevent Leaf Scorch",
     difficulty: "Easy",
     time: "20 minutes to assess, ongoing to prevent",
     cost: "$",
@@ -203,11 +216,12 @@ export const solutions: Solution[] = [
     ],
     requiredTools: ["soil-moisture-meters", "raised-bed-tools"],
     helpsWith: ["brown-leaf-tips-and-edges"],
-    sources: ["src-pennstate-watering"]
+    sources: ["src-umd-wilting", "src-umd-fertilizer-salt", "src-umn-mulching"]
   },
   {
     slug: "remove-and-treat-black-spot",
     name: "Remove and treat black spot",
+    metaTitle: "How to Treat Black Spot on Roses",
     difficulty: "Moderate",
     time: "30 to 45 minutes, plus a seasonal spray schedule",
     cost: "$$",
@@ -215,16 +229,17 @@ export const solutions: Solution[] = [
       "Sanitation matters as much as any spray, since black spot spores overwinter in fallen leaves and reinfect the plant the following season.",
     steps: [
       "Remove and dispose of infected leaves, including any that have already dropped, rather than composting them.",
-      "Apply a copper fungicide on a label-appropriate schedule once sanitation and airflow are addressed.",
+      "If the disease keeps returning, use a fungicide labeled for black spot on roses, starting as the first leaves emerge in spring and following the label schedule.",
       "Water at the base of the plant instead of overhead to keep foliage drier."
     ],
     requiredTools: ["bypass-pruners", "copper-fungicide"],
     helpsWith: ["black-spot-on-leaves"],
-    sources: ["src-ucipm-powdery-mildew"]
+    sources: ["src-umd-black-spot", "src-clemson-rose-diseases"]
   },
   {
     slug: "add-supplemental-light",
     name: "Add supplemental light",
+    metaTitle: "How to Fix Leggy Plants with a Grow Light",
     difficulty: "Easy",
     time: "15 minutes to set up",
     cost: "$$",
@@ -237,16 +252,17 @@ export const solutions: Solution[] = [
     ],
     requiredTools: ["grow-lights"],
     helpsWith: ["leggy-stretched-growth"],
-    sources: ["src-umd-seedlings"]
+    sources: ["src-umn-seed-starting", "src-umn-lighting"]
   },
   {
     slug: "increase-humidity",
     name: "Increase humidity",
+    metaTitle: "How to Increase Humidity for Houseplants",
     difficulty: "Easy",
     time: "15 minutes to set up",
     cost: "$$",
     summary:
-      "A small humidifier near the plant does more for crispy tips than misting, since misting evaporates within minutes.",
+      "A small humidifier or grouping plants together is a better bet than misting, which may not raise humidity in any useful way.",
     steps: [
       "Group humidity-loving plants together, since they raise the local humidity around each other.",
       "Run a small humidifier near the plant, especially during heating season.",
@@ -254,11 +270,12 @@ export const solutions: Solution[] = [
     ],
     requiredTools: ["humidifier"],
     helpsWith: ["brown-leaf-tips-and-edges"],
-    sources: ["src-clemson-houseplants"]
+    sources: ["src-umd-temperature-humidity"]
   },
   {
     slug: "repot-a-root-bound-plant",
     name: "Repot a root-bound plant",
+    metaTitle: "How to Repot a Root-Bound Plant",
     difficulty: "Moderate",
     time: "20 to 30 minutes",
     cost: "$",
@@ -267,20 +284,21 @@ export const solutions: Solution[] = [
     steps: [
       "Choose a new pot only 1 to 2 inches larger in diameter than the current one.",
       "Gently loosen circling roots around the outside of the root ball before repotting.",
-      "Water thoroughly after repotting and keep the plant out of direct sun for a few days while it adjusts."
+      "Water thoroughly after repotting, then wait until the top of the soil dries before watering again."
     ],
     requiredTools: [],
     helpsWith: ["roots-growing-out-of-pot"],
-    sources: ["src-clemson-houseplants"]
+    sources: ["src-clemson-repotting", "src-umd-repotting"]
   },
   {
     slug: "treat-spider-mites",
     name: "Treat spider mites",
+    metaTitle: "How to Get Rid of Spider Mites on Plants",
     difficulty: "Easy",
     time: "20 minutes plus repeat applications",
     cost: "$",
     summary:
-      "Spider mites thrive in dry air, so raising humidity helps alongside any spray treatment, not instead of it.",
+      "Knocking mites off with water comes first. Keeping the plant properly watered also matters, since drought-stressed plants tolerate mites poorly.",
     steps: [
       "Rinse the plant well, especially the undersides of leaves, to knock down the population before spraying.",
       "Apply neem oil or a similar treatment, covering the undersides of leaves where mites concentrate.",
@@ -288,11 +306,12 @@ export const solutions: Solution[] = [
     ],
     requiredTools: ["neem-oil"],
     helpsWith: ["stippled-or-webbed-leaves"],
-    sources: ["src-ucipm-powdery-mildew"]
+    sources: ["src-uc-spider-mites", "src-umd-mites", "src-clemson-houseplant-insects"]
   },
   {
     slug: "control-fungus-gnats",
     name: "Control fungus gnats",
+    metaTitle: "How to Get Rid of Fungus Gnats in Houseplants",
     difficulty: "Easy",
     time: "10 minutes, plus a few weeks to fully clear",
     cost: "$",
@@ -305,11 +324,12 @@ export const solutions: Solution[] = [
     ],
     requiredTools: ["sticky-traps"],
     helpsWith: ["small-flies-around-soil"],
-    sources: ["src-clemson-houseplants"]
+    sources: ["src-umd-fungus-gnats", "src-uc-fungus-gnats"]
   },
   {
     slug: "treat-mealybugs-and-scale",
     name: "Treat mealybugs and scale",
+    metaTitle: "How to Get Rid of Mealybugs and Scale",
     difficulty: "Moderate",
     time: "20 minutes plus repeat treatment",
     cost: "$",
@@ -322,11 +342,12 @@ export const solutions: Solution[] = [
     ],
     requiredTools: ["neem-oil"],
     helpsWith: ["sticky-residue-or-cottony-spots"],
-    sources: ["src-ucipm-powdery-mildew"]
+    sources: ["src-uc-mealybugs", "src-clemson-houseplant-insects"]
   },
   {
     slug: "stabilize-temperature-and-location",
     name: "Stabilize temperature and location",
+    metaTitle: "How to Stop Sudden Leaf Drop in Houseplants",
     difficulty: "Easy",
     time: "10 minutes",
     cost: "$",
@@ -339,6 +360,6 @@ export const solutions: Solution[] = [
     ],
     requiredTools: [],
     helpsWith: ["sudden-leaf-drop"],
-    sources: ["src-clemson-houseplants"]
+    sources: ["src-umd-temperature-humidity", "src-clemson-houseplant-disorders"]
   }
 ];

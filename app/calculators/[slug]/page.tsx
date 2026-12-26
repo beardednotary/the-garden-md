@@ -9,6 +9,7 @@ import { EmailCapture } from "@/components/EmailCapture";
 import { SidebarPanel } from "@/components/SidebarPanel";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { calculators, getCalculator, getSource, getTool, isDefined, siteUrl } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/pageMetadata";
 
 export function generateStaticParams() {
   return calculators.map((entry) => ({ slug: entry.slug }));
@@ -18,7 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const calculator = getCalculator(slug);
   return calculator
-    ? { title: calculator.name, description: calculator.description, alternates: { canonical: `/calculators/${calculator.slug}` } }
+    ? buildPageMetadata({
+        title: calculator.metaTitle,
+        description: calculator.description,
+        path: `/calculators/${calculator.slug}`,
+        type: "website"
+      })
     : {};
 }
 
@@ -70,7 +76,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ slu
                     <span key={source.id}>
                       {index > 0 ? ", " : ""}
                       <a href={source.url} className="underline-offset-4 hover:underline">
-                        {source.organization}
+                        {source.organization}: {source.title}
                       </a>
                     </span>
                   ))}

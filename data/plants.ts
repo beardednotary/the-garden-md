@@ -4,6 +4,7 @@ export const plants: Plant[] = [
   {
     slug: "tomatoes",
     name: "Tomatoes",
+    metaTitle: "Common Tomato Plant Problems",
     season: "Warm season",
     difficulty: "Moderate",
     commonProblems: ["yellow-leaves", "wilting", "plants-not-producing-fruit", "blossom-end-rot"],
@@ -14,6 +15,7 @@ export const plants: Plant[] = [
   {
     slug: "peppers",
     name: "Peppers",
+    metaTitle: "Common Pepper Plant Problems",
     season: "Warm season",
     difficulty: "Easy to moderate",
     commonProblems: ["yellow-leaves", "curling-leaves", "blossom-end-rot"],
@@ -24,6 +26,7 @@ export const plants: Plant[] = [
   {
     slug: "cucumbers",
     name: "Cucumbers",
+    metaTitle: "Common Cucumber Plant Problems",
     season: "Warm season",
     difficulty: "Moderate",
     commonProblems: ["white-powder-on-leaves", "yellow-leaves"],
@@ -34,6 +37,7 @@ export const plants: Plant[] = [
   {
     slug: "zucchini",
     name: "Zucchini",
+    metaTitle: "Common Zucchini Plant Problems",
     season: "Warm season",
     difficulty: "Easy to moderate",
     commonProblems: ["white-powder-on-leaves", "yellow-leaves"],
@@ -44,6 +48,7 @@ export const plants: Plant[] = [
   {
     slug: "roses",
     name: "Roses",
+    metaTitle: "Common Rose Problems",
     season: "Perennial",
     difficulty: "Moderate",
     commonProblems: ["black-spot-on-leaves", "holes-in-leaves", "white-powder-on-leaves"],
@@ -54,6 +59,7 @@ export const plants: Plant[] = [
   {
     slug: "hydrangeas",
     name: "Hydrangeas",
+    metaTitle: "Common Hydrangea Problems",
     season: "Perennial",
     difficulty: "Moderate",
     commonProblems: ["yellow-leaves", "wilting", "brown-leaf-tips-and-edges"],
@@ -64,6 +70,7 @@ export const plants: Plant[] = [
   {
     slug: "pothos",
     name: "Pothos",
+    metaTitle: "Common Pothos Problems",
     season: "Indoor, year-round",
     difficulty: "Easy",
     commonProblems: ["yellow-leaves", "roots-growing-out-of-pot", "leggy-stretched-growth"],
@@ -74,6 +81,7 @@ export const plants: Plant[] = [
   {
     slug: "snake-plant",
     name: "Snake plant",
+    metaTitle: "Common Snake Plant Problems",
     season: "Indoor, year-round",
     difficulty: "Easy",
     commonProblems: ["soil-staying-wet", "roots-growing-out-of-pot"],
@@ -84,6 +92,7 @@ export const plants: Plant[] = [
   {
     slug: "peace-lily",
     name: "Peace lily",
+    metaTitle: "Common Peace Lily Problems",
     season: "Indoor, year-round",
     difficulty: "Easy to moderate",
     commonProblems: ["wilting", "brown-leaf-tips-and-edges", "small-flies-around-soil"],
@@ -94,6 +103,7 @@ export const plants: Plant[] = [
   {
     slug: "fiddle-leaf-fig",
     name: "Fiddle-leaf fig",
+    metaTitle: "Common Fiddle-Leaf Fig Problems",
     season: "Indoor, year-round",
     difficulty: "Moderate to hard",
     commonProblems: ["brown-leaf-tips-and-edges", "sudden-leaf-drop", "yellow-leaves"],
@@ -104,6 +114,7 @@ export const plants: Plant[] = [
   {
     slug: "succulents-and-cacti",
     name: "Succulents and cacti",
+    metaTitle: "Common Succulent and Cactus Problems",
     season: "Indoor or outdoor",
     difficulty: "Easy",
     commonProblems: ["soil-staying-wet", "roots-growing-out-of-pot"],

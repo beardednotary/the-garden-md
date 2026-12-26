@@ -1,8 +1,10 @@
 export function SectionHeading({
+  as: Heading = "h2",
   eyebrow,
   title,
   description
 }: {
+  as?: "h1" | "h2";
   eyebrow?: string;
   title: string;
   description?: string;
@@ -14,7 +16,7 @@ export function SectionHeading({
           {eyebrow}
         </div>
       ) : null}
-      <h2 className="mt-3 font-serif text-3xl text-green-dark">{title}</h2>
+      <Heading className="mt-3 font-serif text-3xl text-green-dark">{title}</Heading>
       {description ? <p className="mt-2 max-w-3xl text-muted">{description}</p> : null}
     </div>
   );

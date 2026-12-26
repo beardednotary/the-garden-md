@@ -3,6 +3,15 @@ import { CardGrid } from "@/components/CardGrid";
 import { SearchBox } from "@/components/SearchBox";
 import { SectionHeading } from "@/components/SectionHeading";
 import { calculators, symptoms, systems, tools } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/pageMetadata";
+
+export const metadata = buildPageMetadata({
+  title: "GardenMD: Diagnose Plant Problems by Symptom",
+  description:
+    "Work out why your plant is yellowing, wilting, or spotting. Check likely causes, try the simplest fix first, and use free soil and garden calculators.",
+  path: "/",
+  absoluteTitle: true
+});
 
 export default function HomePage() {
   return (

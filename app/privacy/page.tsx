@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/pageMetadata";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Privacy Policy",
   description: "What information GardenMD collects, including Google Analytics and Amazon Associates cookies.",
-  alternates: { canonical: "/privacy" }
-};
+  path: "/privacy"
+});
 
 export default function PrivacyPage() {
   return (

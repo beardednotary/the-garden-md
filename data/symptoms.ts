@@ -4,6 +4,7 @@ export const symptoms: Symptom[] = [
   {
     slug: "yellow-leaves",
     name: "Yellow leaves",
+    metaTitle: "Why Are My Plant Leaves Turning Yellow?",
     questionTitle: "Why are my plant leaves turning yellow?",
     description:
       "Yellow leaves are a symptom, not a diagnosis. Start by checking moisture, leaf pattern, and which leaves changed first.",
@@ -12,13 +13,7 @@ export const symptoms: Symptom[] = [
     aliases: ["Leaves turning yellow", "Yellowing leaves", "Plant turning yellow"],
     bodyArea: "Leaf",
     urgency: "Medium",
-    commonCauses: [
-      { slug: "overwatering", confidence: 94 },
-      { slug: "nitrogen-deficiency", confidence: 62 },
-      { slug: "poor-drainage", confidence: 58 },
-      { slug: "iron-deficiency", confidence: 40 },
-      { slug: "powdery-mildew", confidence: 34 }
-    ],
+    commonCauses: ["overwatering", "nitrogen-deficiency", "poor-drainage", "iron-deficiency", "powdery-mildew"],
     relatedSymptoms: ["wilting", "curling-leaves", "soil-staying-wet"],
     recommendedTools: ["soil-moisture-meters", "raised-bed-tools", "soil-test-kits"],
     fieldCheck:
@@ -50,7 +45,7 @@ export const symptoms: Symptom[] = [
         checkFirst: "Inspect leaf surfaces for powder"
       }
     ],
-    sources: ["src-pennstate-watering", "src-umn-nutrients", "src-ucipm-powdery-mildew"],
+    sources: ["src-umd-yellowing-vegetables", "src-umd-yellowing-indoor", "src-uc-nutrients"],
     images: [
       {
         src: "/images/diagnose/yellow-leaves-1.jpg",
@@ -69,6 +64,7 @@ export const symptoms: Symptom[] = [
   {
     slug: "wilting",
     name: "Wilting",
+    metaTitle: "Why Is My Plant Wilting? Wet vs. Dry Soil Causes",
     questionTitle: "Why are my plants wilting?",
     description:
       "Wilting can come from soil that is too dry, too wet, too hot, or from damaged roots. Soil condition matters more than the leaf posture alone.",
@@ -77,11 +73,7 @@ export const symptoms: Symptom[] = [
     aliases: ["Drooping plants", "Wilted plants"],
     bodyArea: "Whole plant",
     urgency: "High in hot weather",
-    commonCauses: [
-      { slug: "underwatering", confidence: 85 },
-      { slug: "overwatering", confidence: 70 },
-      { slug: "poor-drainage", confidence: 64 }
-    ],
+    commonCauses: ["underwatering", "overwatering", "poor-drainage"],
     relatedSymptoms: ["yellow-leaves", "curling-leaves"],
     recommendedTools: ["soil-moisture-meters"],
     fieldCheck:
@@ -103,7 +95,7 @@ export const symptoms: Symptom[] = [
         checkFirst: "Confirm how long the soil stays wet"
       }
     ],
-    sources: ["src-pennstate-watering"],
+    sources: ["src-umd-wilting", "src-umd-overwatered"],
     images: [
       {
         src: "/images/diagnose/wilting.jpg",
@@ -116,6 +108,7 @@ export const symptoms: Symptom[] = [
   {
     slug: "holes-in-leaves",
     name: "Holes in leaves",
+    metaTitle: "What's Eating Holes in My Plant Leaves?",
     questionTitle: "What is causing holes in my plant leaves?",
     description:
       "Leaf holes usually point to physical feeding damage or abrasion, not a nutrient problem.",
@@ -124,7 +117,7 @@ export const symptoms: Symptom[] = [
     aliases: ["Chewed leaves"],
     bodyArea: "Leaf",
     urgency: "Low to medium",
-    commonCauses: [{ slug: "aphids", confidence: 38 }],
+    commonCauses: [],
     relatedSymptoms: ["curling-leaves"],
     recommendedTools: ["garden-netting", "neem-oil"],
     fieldCheck:
@@ -136,12 +129,27 @@ export const symptoms: Symptom[] = [
     ],
     patterns: [
       {
-        observation: "Small holes in tender new leaves",
-        likelyCause: "Insect feeding",
-        checkFirst: "Inspect undersides and nearby stems"
+        observation: "Ragged holes in the middle of the leaf, damage appearing overnight",
+        likelyCause: "Slugs or snails",
+        checkFirst: "Look for silvery slime trails, and check under mulch, pots, and boards"
+      },
+      {
+        observation: "Many tiny round holes, especially on young plants",
+        likelyCause: "Flea beetles",
+        checkFirst: "Look for tiny dark beetles that jump when disturbed"
+      },
+      {
+        observation: "Large irregular holes, or leaves stripped quickly",
+        likelyCause: "Caterpillars or beetles",
+        checkFirst: "Check leaf undersides and look for droppings"
+      },
+      {
+        observation: "Discolored spots that turn into holes",
+        likelyCause: "A leaf spot disease rather than a pest",
+        checkFirst: "Look for spots on leaves that don't have holes yet"
       }
     ],
-    sources: ["src-ucipm-powdery-mildew"],
+    sources: ["src-clemson-chewing-damage", "src-umd-slugs", "src-umd-flea-beetles"],
     images: [
       {
         src: "/images/diagnose/holes-in-leaves.jpg",
@@ -154,6 +162,7 @@ export const symptoms: Symptom[] = [
   {
     slug: "soil-staying-wet",
     name: "Soil staying wet",
+    metaTitle: "Soil Staying Wet Too Long? Causes and Fixes",
     questionTitle: "Why is my garden soil staying wet too long?",
     description:
       "Soil that stays wet too long usually points to watering frequency, container drainage, or underlying soil structure.",
@@ -162,10 +171,7 @@ export const symptoms: Symptom[] = [
     aliases: ["Wet soil", "Soggy soil"],
     bodyArea: "Root zone",
     urgency: "Medium",
-    commonCauses: [
-      { slug: "poor-drainage", confidence: 89 },
-      { slug: "overwatering", confidence: 82 }
-    ],
+    commonCauses: ["poor-drainage", "overwatering"],
     relatedSymptoms: ["yellow-leaves", "wilting"],
     recommendedTools: ["soil-moisture-meters", "raised-bed-tools"],
     fieldCheck:
@@ -187,11 +193,12 @@ export const symptoms: Symptom[] = [
         checkFirst: "Review schedule and duration"
       }
     ],
-    sources: ["src-pennstate-watering"]
+    sources: ["src-umd-soil-drainage", "src-umd-overwatered"]
   },
   {
     slug: "white-powder-on-leaves",
     name: "White powder on leaves",
+    metaTitle: "White Powder on Plant Leaves: Causes and Fixes",
     questionTitle: "Why is there white powder on my plant leaves?",
     description:
       "A white or dusty coating often points to powdery mildew, especially where air movement is poor.",
@@ -200,7 +207,7 @@ export const symptoms: Symptom[] = [
     aliases: ["Powder on leaves", "White mildew"],
     bodyArea: "Leaf",
     urgency: "Medium",
-    commonCauses: [{ slug: "powdery-mildew", confidence: 95 }],
+    commonCauses: ["powdery-mildew"],
     relatedSymptoms: ["yellow-leaves"],
     recommendedTools: ["bypass-pruners", "neem-oil"],
     fieldCheck:
@@ -217,7 +224,7 @@ export const symptoms: Symptom[] = [
         checkFirst: "Check airflow and plant spacing"
       }
     ],
-    sources: ["src-ucipm-powdery-mildew"],
+    sources: ["src-uc-mildew-ornamentals", "src-uc-mildew-vegetables"],
     images: [
       {
         src: "/images/diagnose/white-powder-on-leaves.jpg",
@@ -230,6 +237,7 @@ export const symptoms: Symptom[] = [
   {
     slug: "curling-leaves",
     name: "Curling leaves",
+    metaTitle: "Why Are My Plant Leaves Curling?",
     questionTitle: "Why are my plant leaves curling?",
     description:
       "Curling leaves usually point to water stress, heat, or sap-feeding pests. The direction of the curl matters less than what you find when you check the plant closely.",
@@ -238,12 +246,9 @@ export const symptoms: Symptom[] = [
     aliases: ["Leaves rolling", "Cupped leaves", "Leaves curling up"],
     bodyArea: "Leaf",
     urgency: "Low to medium",
-    commonCauses: [
-      { slug: "aphids", confidence: 55 },
-      { slug: "underwatering", confidence: 48 }
-    ],
+    commonCauses: ["aphids", "underwatering"],
     relatedSymptoms: ["yellow-leaves", "holes-in-leaves", "wilting"],
-    recommendedTools: ["garden-netting", "neem-oil", "soil-moisture-meters"],
+    recommendedTools: ["neem-oil", "soil-moisture-meters"],
     fieldCheck:
       "Inspect the undersides of curling leaves and the newest growth tips for clusters of small insects before treating for anything else.",
     firstSteps: [
@@ -268,11 +273,12 @@ export const symptoms: Symptom[] = [
         checkFirst: "Compare against nearby plants of the same type"
       }
     ],
-    sources: ["src-ucipm-powdery-mildew", "src-pennstate-watering"]
+    sources: ["src-umd-leaf-curling", "src-uc-aphids"]
   },
   {
     slug: "plants-not-producing-fruit",
     name: "Plants not producing fruit",
+    metaTitle: "Flowers but No Fruit? Why Plants Don't Set Fruit",
     questionTitle: "Why isn't my plant producing fruit?",
     description:
       "Fruit set problems usually come down to bloom-time temperature, watering consistency, or excess nitrogen rather than a disease or pest.",
@@ -281,10 +287,7 @@ export const symptoms: Symptom[] = [
     aliases: ["No fruit", "Flowers but no fruit", "Blossom drop"],
     bodyArea: "Whole plant",
     urgency: "Low",
-    commonCauses: [
-      { slug: "blossom-drop", confidence: 58 },
-      { slug: "nitrogen-deficiency", confidence: 22 }
-    ],
+    commonCauses: ["blossom-drop", "nitrogen-deficiency"],
     relatedSymptoms: ["yellow-leaves"],
     recommendedTools: ["soil-moisture-meters"],
     fieldCheck:
@@ -311,20 +314,21 @@ export const symptoms: Symptom[] = [
         checkFirst: "Compare against healthy plants of the same age"
       }
     ],
-    sources: ["src-pennstate-watering", "src-umn-nutrients"]
+    sources: ["src-umd-fruit-set", "src-umd-nutrient-vegetables"]
   },
   {
     slug: "blossom-end-rot",
     name: "Blossom end rot",
+    metaTitle: "Blossom End Rot: Why Fruit Rots on the Bottom",
     questionTitle: "Why does my fruit have a dark, sunken spot on the bottom?",
     description:
-      "Blossom end rot is a dark, leathery, sunken spot at the blossom end of tomatoes and peppers. It is almost always about watering consistency, not a calcium product you need to buy.",
+      "Blossom end rot is a dark, leathery, sunken spot at the blossom end of tomatoes and peppers. It happens when too little calcium reaches the growing fruit, often because of uneven watering rather than a lack of calcium in the soil. Low soil pH and heavy nitrogen feeding can add to it.",
     quickAnswer:
       "Check your recent watering pattern before assuming the soil is short on calcium.",
     aliases: ["Rot on bottom of tomato", "Dark spot on fruit", "Sunken spot on tomato"],
     bodyArea: "Fruit",
     urgency: "Low to medium",
-    commonCauses: [{ slug: "calcium-uptake-disruption", confidence: 80 }],
+    commonCauses: ["calcium-uptake-disruption"],
     relatedSymptoms: ["wilting"],
     recommendedTools: ["soil-moisture-meters", "drip-irrigation-kits"],
     fieldCheck:
@@ -346,11 +350,12 @@ export const symptoms: Symptom[] = [
         checkFirst: "Inspect the fruit for entry holes or insects"
       }
     ],
-    sources: ["src-pennstate-watering", "src-umn-nutrients"]
+    sources: ["src-umd-blossom-end-rot", "src-umn-tomato-disorders"]
   },
   {
     slug: "brown-leaf-tips-and-edges",
     name: "Brown leaf tips and edges",
+    metaTitle: "Brown Leaf Tips and Edges: Causes and Fixes",
     questionTitle: "Why are the tips and edges of my plant's leaves turning brown?",
     description:
       "Browning that starts at the tips and margins usually points to leaf scorch from heat, wind, drought, or fertilizer salt buildup outdoors, or low humidity on indoor tropical houseplants, rather than disease.",
@@ -359,10 +364,7 @@ export const symptoms: Symptom[] = [
     aliases: ["Brown leaf edges", "Crispy leaf tips", "Leaf margin burn"],
     bodyArea: "Leaf",
     urgency: "Low",
-    commonCauses: [
-      { slug: "leaf-scorch", confidence: 70 },
-      { slug: "low-humidity", confidence: 45 }
-    ],
+    commonCauses: ["leaf-scorch", "low-humidity"],
     relatedSymptoms: ["wilting", "yellow-leaves"],
     recommendedTools: ["soil-moisture-meters", "raised-bed-tools", "humidifier"],
     fieldCheck:
@@ -389,11 +391,12 @@ export const symptoms: Symptom[] = [
         checkFirst: "Check room humidity, especially near heating vents"
       }
     ],
-    sources: ["src-pennstate-watering", "src-clemson-houseplants"]
+    sources: ["src-clemson-houseplant-disorders", "src-umd-fertilizer-salt", "src-umd-wilting"]
   },
   {
     slug: "black-spot-on-leaves",
     name: "Black spot on leaves",
+    metaTitle: "Black Spots on Rose Leaves: Causes and Fixes",
     questionTitle: "Why does my rose have black spots on its leaves?",
     description:
       "Circular black or purple spots with feathered edges, often ringed by yellowing, point to black spot, a fungal disease especially common on roses in humid conditions.",
@@ -402,7 +405,7 @@ export const symptoms: Symptom[] = [
     aliases: ["Black spots on rose leaves", "Purple spots on leaves"],
     bodyArea: "Leaf",
     urgency: "Medium",
-    commonCauses: [{ slug: "black-spot", confidence: 88 }],
+    commonCauses: ["black-spot"],
     relatedSymptoms: ["yellow-leaves", "white-powder-on-leaves"],
     recommendedTools: ["bypass-pruners", "copper-fungicide"],
     fieldCheck:
@@ -410,7 +413,7 @@ export const symptoms: Symptom[] = [
     firstSteps: [
       "Remove and dispose of affected leaves, including fallen ones, rather than composting them.",
       "Improve airflow and avoid wetting foliage when watering.",
-      "Apply a copper fungicide if sanitation and airflow changes are not enough on their own."
+      "If sanitation and airflow are not enough on their own, use a fungicide labeled for black spot on roses."
     ],
     patterns: [
       {
@@ -424,11 +427,12 @@ export const symptoms: Symptom[] = [
         checkFirst: "Compare the coating to a defined dark spot"
       }
     ],
-    sources: ["src-ucipm-powdery-mildew"]
+    sources: ["src-umd-black-spot", "src-uc-black-spot", "src-clemson-rose-diseases"]
   },
   {
     slug: "leggy-stretched-growth",
     name: "Leggy, stretched growth",
+    metaTitle: "Leggy Seedlings and Stretched Plants: How to Fix",
     questionTitle: "Why is my plant tall, thin, and stretched out?",
     description:
       "Thin, pale, widely spaced stems reaching toward a light source usually mean the plant is not getting enough light, most often seedlings started indoors.",
@@ -437,7 +441,7 @@ export const symptoms: Symptom[] = [
     aliases: ["Leggy seedlings", "Stretched seedlings", "Etiolation"],
     bodyArea: "Whole plant",
     urgency: "Low",
-    commonCauses: [{ slug: "insufficient-light", confidence: 75 }],
+    commonCauses: ["insufficient-light"],
     relatedSymptoms: ["yellow-leaves"],
     recommendedTools: ["grow-lights"],
     fieldCheck:
@@ -459,11 +463,12 @@ export const symptoms: Symptom[] = [
         checkFirst: "Check for a nearby window or light fixture on one side"
       }
     ],
-    sources: ["src-umd-seedlings"]
+    sources: ["src-umn-lighting", "src-umd-low-light"]
   },
   {
     slug: "roots-growing-out-of-pot",
     name: "Roots growing out of the pot",
+    metaTitle: "Roots Growing Out of the Pot: What to Do",
     questionTitle: "Why are roots growing out of my plant's pot?",
     description:
       "Roots visible at the drainage holes or circling the soil surface usually mean the plant has outgrown its container and is root-bound.",
@@ -472,7 +477,7 @@ export const symptoms: Symptom[] = [
     aliases: ["Root bound plant", "Roots coming out of drainage holes", "Plant outgrew its pot"],
     bodyArea: "Root zone",
     urgency: "Low",
-    commonCauses: [{ slug: "root-bound", confidence: 82 }],
+    commonCauses: ["root-bound"],
     relatedSymptoms: ["wilting", "yellow-leaves"],
     recommendedTools: ["soil-moisture-meters"],
     fieldCheck:
@@ -494,11 +499,12 @@ export const symptoms: Symptom[] = [
         checkFirst: "Slide the plant out of its pot to inspect the roots"
       }
     ],
-    sources: ["src-clemson-houseplants"]
+    sources: ["src-umd-pot-bound", "src-clemson-repotting"]
   },
   {
     slug: "stippled-or-webbed-leaves",
     name: "Stippled or webbed leaves",
+    metaTitle: "Stippled Leaves or Webbing? Check for Mites",
     questionTitle: "Why do my plant's leaves have tiny light spots or webbing?",
     description:
       "Fine, light-colored speckling on leaves, especially with webbing between leaves or stems, points to spider mites rather than a nutrient or watering problem.",
@@ -507,7 +513,7 @@ export const symptoms: Symptom[] = [
     aliases: ["Tiny webs on plant", "Speckled leaves", "Dusty-looking leaves"],
     bodyArea: "Leaf",
     urgency: "Medium",
-    commonCauses: [{ slug: "spider-mites", confidence: 85 }],
+    commonCauses: ["spider-mites"],
     relatedSymptoms: ["curling-leaves", "yellow-leaves"],
     recommendedTools: ["neem-oil"],
     fieldCheck:
@@ -524,11 +530,12 @@ export const symptoms: Symptom[] = [
         checkFirst: "Tap a leaf over white paper to check for moving specks"
       }
     ],
-    sources: ["src-ucipm-powdery-mildew"]
+    sources: ["src-uc-spider-mites", "src-umn-spider-mites", "src-umd-mites"]
   },
   {
     slug: "small-flies-around-soil",
     name: "Small flies around the soil",
+    metaTitle: "Small Flies Around Houseplant Soil: Fungus Gnats",
     questionTitle: "Why are there small flies around my houseplant's soil?",
     description:
       "Small dark flies hovering near the soil surface are almost always fungus gnats, drawn to potting soil that has stayed damp for too long.",
@@ -537,7 +544,7 @@ export const symptoms: Symptom[] = [
     aliases: ["Gnats in houseplants", "Fruit flies in soil", "Bugs flying around plant"],
     bodyArea: "Root zone",
     urgency: "Low",
-    commonCauses: [{ slug: "fungus-gnats", confidence: 88 }],
+    commonCauses: ["fungus-gnats"],
     relatedSymptoms: ["soil-staying-wet"],
     recommendedTools: ["sticky-traps", "soil-moisture-meters"],
     fieldCheck:
@@ -554,11 +561,12 @@ export const symptoms: Symptom[] = [
         checkFirst: "Check how damp the top inch of soil has stayed"
       }
     ],
-    sources: ["src-clemson-houseplants"]
+    sources: ["src-umd-fungus-gnats", "src-uc-fungus-gnats"]
   },
   {
     slug: "sticky-residue-or-cottony-spots",
     name: "Sticky residue or cottony spots",
+    metaTitle: "Sticky Leaves or White Cottony Spots on Plants",
     questionTitle: "What are the sticky spots or cottony bumps on my plant?",
     description:
       "Cottony white masses in leaf joints or small waxy bumps on stems, often paired with a sticky residue on and around the plant, point to mealybugs or scale.",
@@ -567,7 +575,7 @@ export const symptoms: Symptom[] = [
     aliases: ["White fuzzy spots on plant", "Sticky leaves houseplant", "Brown bumps on stem"],
     bodyArea: "Stem",
     urgency: "Medium",
-    commonCauses: [{ slug: "mealybugs-or-scale", confidence: 85 }],
+    commonCauses: ["mealybugs-or-scale"],
     relatedSymptoms: ["curling-leaves", "yellow-leaves"],
     recommendedTools: ["neem-oil"],
     fieldCheck:
@@ -589,11 +597,12 @@ export const symptoms: Symptom[] = [
         checkFirst: "Inspect stems closely for raised bumps"
       }
     ],
-    sources: ["src-ucipm-powdery-mildew"]
+    sources: ["src-uc-mealybugs", "src-uc-scales", "src-clemson-houseplant-insects"]
   },
   {
     slug: "sudden-leaf-drop",
     name: "Sudden leaf drop",
+    metaTitle: "Why Is My Plant Suddenly Dropping Leaves?",
     questionTitle: "Why did my plant suddenly drop its leaves?",
     description:
       "A houseplant dropping several leaves at once, without gradual yellowing first, usually points to a sudden environmental change rather than a slow watering or nutrient problem.",
@@ -602,11 +611,7 @@ export const symptoms: Symptom[] = [
     aliases: ["Plant losing leaves fast", "Leaves falling off suddenly", "Plant dropped all its leaves"],
     bodyArea: "Whole plant",
     urgency: "Medium",
-    commonCauses: [
-      { slug: "temperature-stress", confidence: 55 },
-      { slug: "underwatering", confidence: 35 },
-      { slug: "overwatering", confidence: 35 }
-    ],
+    commonCauses: ["temperature-stress", "underwatering", "overwatering"],
     relatedSymptoms: ["wilting", "yellow-leaves"],
     recommendedTools: ["soil-moisture-meters"],
     fieldCheck:
@@ -628,6 +633,6 @@ export const symptoms: Symptom[] = [
         checkFirst: "Check soil moisture at the root zone"
       }
     ],
-    sources: ["src-clemson-houseplants", "src-pennstate-watering"]
+    sources: ["src-clemson-houseplant-disorders", "src-umd-temperature-humidity"]
   }
 ];

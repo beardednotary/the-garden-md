@@ -6,6 +6,7 @@ import { SidebarPanel } from "@/components/SidebarPanel";
 import { SectionHeading } from "@/components/SectionHeading";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { causes, getCause, getSolution, getSource, getTool, isDefined, siteUrl } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/pageMetadata";
 
 export function generateStaticParams() {
   return causes.map((entry) => ({ slug: entry.slug }));
@@ -15,7 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const cause = getCause(slug);
   return cause
-    ? { title: cause.name, description: cause.description, alternates: { canonical: `/causes/${cause.slug}` } }
+    ? buildPageMetadata({
+        title: cause.metaTitle,
+        description: cause.description,
+        path: `/causes/${cause.slug}`,
+        type: "article"
+      })
     : {};
 }
 
@@ -50,7 +56,7 @@ export default async function CausePage({ params }: { params: Promise<{ slug: st
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <div className="mt-5 grid gap-10 lg:grid-cols-[minmax(0,760px)_320px]">
         <article>
-          <SectionHeading eyebrow={cause.category} title={cause.name} description={cause.description} />
+          <SectionHeading as="h1" eyebrow={cause.category} title={cause.name} description={cause.description} />
           {cause.image && (
             <div className="mb-8">
               <ContentImage image={cause.image} />
@@ -110,9 +116,9 @@ export default async function CausePage({ params }: { params: Promise<{ slug: st
               {relatedSources.map((source) => (
                 <li key={source.id}>
                   <a href={source.url} className="font-semibold underline-offset-4 hover:underline">
-                    {source.organization}
+                    {source.title}
                   </a>
-                  <p className="mt-1 text-sm text-muted">{source.topic}</p>
+                  <p className="mt-1 text-sm text-muted">{source.organization}</p>
                 </li>
               ))}
             </ul>

@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { SidebarPanel } from "@/components/SidebarPanel";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { getPlant, getSystem, isDefined, plants, siteUrl } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/pageMetadata";
 
 export function generateStaticParams() {
   return plants.map((entry) => ({ slug: entry.slug }));
@@ -13,7 +14,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const plant = getPlant(slug);
   return plant
-    ? { title: plant.name, description: plant.summary, alternates: { canonical: `/plants/${plant.slug}` } }
+    ? buildPageMetadata({
+        title: plant.metaTitle,
+        description: plant.summary,
+        path: `/plants/${plant.slug}`,
+        type: "article"
+      })
     : {};
 }
 

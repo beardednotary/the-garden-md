@@ -10,6 +10,7 @@ export const tools: ToolEntry[] = [
   {
     slug: "soil-moisture-meters",
     name: "Soil moisture meters",
+    metaTitle: "How to Test Soil Moisture with a Moisture Meter",
     category: "Testing",
     typicalPrice: "$15 to $40",
     useCases: ["Checking wet soil", "Comparing container moisture", "Avoiding repeat overwatering"],
@@ -22,7 +23,7 @@ export const tools: ToolEntry[] = [
     affiliateUrl: amazonProductUrl("B0H25GXM85"),
     context:
       "A moisture meter is most useful as a comparison tool, not as an absolute number. Push the probe down to where the roots actually are, several inches deep in a container and deeper still in a raised bed, since surface soil dries out long before the root zone does and a probe that only reaches an inch will read dry even when there's plenty of water below. Check a few spots and compare readings to each other over time rather than trusting one reading in isolation, and confirm what the meter says with an actual finger check before you water. Cheap or corroded probes can read wrong in either direction, so treat it as a second opinion, not the final word.",
-    sources: ["src-pennstate-watering"],
+    sources: ["src-clemson-indoor-watering"],
     relatedContent: [
       { href: "/diagnose/wilting", label: "Wilting" },
       { href: "/diagnose/yellow-leaves", label: "Yellow leaves" },
@@ -32,6 +33,7 @@ export const tools: ToolEntry[] = [
   {
     slug: "hose-timers",
     name: "Hose timers",
+    metaTitle: "Hose Timers: What to Look For",
     category: "Irrigation",
     typicalPrice: "$25 to $60",
     useCases: ["Vacation watering", "Consistent bed irrigation", "Drip scheduling"],
@@ -46,6 +48,7 @@ export const tools: ToolEntry[] = [
   {
     slug: "bypass-pruners",
     name: "Bypass pruners",
+    metaTitle: "Bypass Pruners: What to Look For",
     category: "Pruning",
     typicalPrice: "$20 to $55",
     useCases: ["Removing infected growth", "Thinning crowded plants", "Routine garden cleanup"],
@@ -60,20 +63,22 @@ export const tools: ToolEntry[] = [
   {
     slug: "garden-netting",
     name: "Garden netting",
+    metaTitle: "Garden Netting for Insects: What to Look For",
     category: "Protection",
     typicalPrice: "$10 to $35",
-    useCases: ["Bird protection", "Light pest exclusion", "Covering young crops"],
+    useCases: ["Keeping beetles and caterpillars off crops", "Covering young plants", "Bird protection"],
     worksFor: ["holes-in-leaves", "protect-plants-with-netting"],
-    avoidIf: ["You need heavy-duty wildlife exclusion"],
-    features: ["Fine enough mesh", "Easy to secure", "Reusable material"],
+    avoidIf: ["The pests are already on the plant", "You need heavy-duty wildlife exclusion"],
+    features: ["Fine insect mesh rather than wide bird netting", "Enough width to reach the ground on every side", "Reusable, UV-stabilized material"],
     description:
-      "Netting is most useful when it solves a specific pest or animal problem without trapping or crushing the plant.",
-    featuredProduct: "KLEWEE Bird Netting, 7.5 x 100 ft, 3/4\" mesh",
-    affiliateUrl: amazonProductUrl("B09XBKKFVN")
+      "Fine insect mesh can keep beetles and caterpillars off crops if it goes on early and is sealed at the edges. Wide-hole bird netting stops birds, not insects.",
+    featuredProduct: "KLEWEE Garden Netting (fine mesh)",
+    affiliateUrl: amazonProductUrl("B0CYZG3683")
   },
   {
     slug: "raised-bed-tools",
     name: "Raised bed tools",
+    metaTitle: "Raised Bed Tools: What to Look For",
     category: "Bed prep",
     typicalPrice: "$20 to $80",
     useCases: ["Mixing soil", "Adjusting drainage", "Routine maintenance"],
@@ -88,6 +93,7 @@ export const tools: ToolEntry[] = [
   {
     slug: "soil-test-kits",
     name: "Soil test kits",
+    metaTitle: "Home Soil Test Kits: What to Look For",
     category: "Testing",
     typicalPrice: "$12 to $25",
     useCases: ["Checking pH before amending soil", "Confirming a nutrient deficiency", "Planning fertilizer use"],
@@ -102,6 +108,7 @@ export const tools: ToolEntry[] = [
   {
     slug: "neem-oil",
     name: "Neem oil",
+    metaTitle: "Neem Oil for Plants: When It Helps",
     category: "Pest & Disease",
     typicalPrice: "$12 to $20",
     useCases: ["Treating powdery mildew", "Managing aphids and soft-bodied pests", "Routine organic prevention"],
@@ -116,6 +123,7 @@ export const tools: ToolEntry[] = [
   {
     slug: "drip-irrigation-kits",
     name: "Drip irrigation kits",
+    metaTitle: "Drip Irrigation Kits for Raised Beds",
     category: "Irrigation",
     typicalPrice: "$30 to $60",
     useCases: ["Setting up a first drip system", "Fitting one raised bed", "Reducing wet-foliage disease risk"],
@@ -128,7 +136,7 @@ export const tools: ToolEntry[] = [
     affiliateUrl: amazonProductUrl("B0BCH7PYCD"),
     context:
       "A drip kit's real value isn't saving water, it's consistency at the root zone. The swings between too dry and too wet that make finger-checking unreliable are exactly what a correctly set up kit removes. Fit matters more than price here: a kit sized for one raised bed on a single timer connection will outperform a larger, cheaper kit stretched across more emitters than its pressure can actually support. Budget an afternoon to get spacing and pressure right the first time, and check emitters periodically once it's running, since a clogged emitter is a far more common failure point than the tubing itself.",
-    sources: ["src-pennstate-watering"],
+    sources: ["src-clemson-drip", "src-umd-drip"],
     relatedContent: [
       { href: "/systems/planning-a-garden-irrigation-system", label: "Planning a garden irrigation system" },
       { href: "/calculators/drip-irrigation-planner", label: "Drip irrigation planner" },
@@ -138,6 +146,7 @@ export const tools: ToolEntry[] = [
   {
     slug: "copper-fungicide",
     name: "Copper fungicide",
+    metaTitle: "Copper Fungicide for Plants: When to Use It",
     category: "Pest & Disease",
     typicalPrice: "$12 to $22",
     useCases: ["Treating black spot on roses", "Broad-spectrum fungal disease control", "Organic-approved fungicide use"],
@@ -145,13 +154,14 @@ export const tools: ToolEntry[] = [
     avoidIf: ["You have not confirmed the problem is fungal rather than a pest or nutrient issue"],
     features: ["Concentrate you dilute yourself", "OMRI-listed for organic gardening", "Labeled for roses, vegetables, and fruit trees"],
     description:
-      "Copper fungicide is a standard, more effective treatment than neem oil for black spot specifically, but sanitation and airflow still matter more than any spray.",
+      "Copper fungicide is labeled for a range of plant diseases. For roses, Clemson Extension suggests using it on dormant plants, and sanitation and airflow come before any spray.",
     featuredProduct: "Bonide Captain Jack Copper Fungicide, 16 oz Concentrate",
     affiliateUrl: amazonProductUrl("B0CVQR4FND")
   },
   {
     slug: "grow-lights",
     name: "Grow lights",
+    metaTitle: "Grow Lights for Seedlings: What to Look For",
     category: "Propagation",
     typicalPrice: "$25 to $45",
     useCases: ["Starting seedlings indoors", "Overwintering leggy houseplants", "Supplementing a dim windowsill"],
@@ -166,6 +176,7 @@ export const tools: ToolEntry[] = [
   {
     slug: "sticky-traps",
     name: "Sticky traps",
+    metaTitle: "Sticky Traps for Fungus Gnats: What They Do",
     category: "Pest & Disease",
     typicalPrice: "$8 to $15",
     useCases: ["Monitoring and reducing fungus gnats", "Catching whiteflies and fruit flies", "Confirming a flying-pest problem before treating"],
@@ -180,6 +191,7 @@ export const tools: ToolEntry[] = [
   {
     slug: "humidifier",
     name: "Humidifier",
+    metaTitle: "Humidifiers for Houseplants: What to Look For",
     category: "Propagation",
     typicalPrice: "$25 to $40",
     useCases: ["Raising humidity for tropical houseplants", "Countering dry indoor heating season air", "Preventing crispy leaf tips and edges"],
@@ -187,7 +199,7 @@ export const tools: ToolEntry[] = [
     avoidIf: ["Your plant's soil is already staying wet too long"],
     features: ["Cool mist output", "Sized for a single room or plant grouping", "Quiet enough to run continuously"],
     description:
-      "A small humidifier near a cluster of tropical houseplants does more for crispy leaf tips than misting, which evaporates within minutes.",
+      "A small humidifier near a cluster of tropical houseplants is a more dependable way to raise humidity than misting.",
     featuredProduct: "LEVOIT Top Fill Cool Mist Humidifier, 1.8L",
     affiliateUrl: amazonProductUrl("B07QWJG68W")
   }

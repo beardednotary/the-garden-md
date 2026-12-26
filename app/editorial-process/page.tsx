@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/pageMetadata";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Editorial Process",
   description: "How GardenMD sources and checks claims before publishing, and why tools are mentioned only when they help.",
-  alternates: { canonical: "/editorial-process" }
-};
+  path: "/editorial-process"
+});
 
 export default function EditorialProcessPage() {
   return (

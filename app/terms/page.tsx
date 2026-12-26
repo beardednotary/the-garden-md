@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/pageMetadata";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Terms of Use",
   description: "The terms for using GardenMD, including what the site is and isn't, and how affiliate links work.",
-  alternates: { canonical: "/terms" }
-};
+  path: "/terms"
+});
 
 export default function TermsPage() {
   return (

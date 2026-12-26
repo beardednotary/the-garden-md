@@ -1,8 +1,10 @@
-export const metadata = {
+import { buildPageMetadata } from "@/lib/pageMetadata";
+
+export const metadata = buildPageMetadata({
   title: "Contact",
   description: "Send corrections, feedback, or a garden problem GardenMD hasn't covered yet.",
-  alternates: { canonical: "/contact" }
-};
+  path: "/contact"
+});
 
 export default function ContactPage() {
   return (

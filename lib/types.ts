@@ -1,14 +1,12 @@
 export type Source = {
   id: string;
   organization: string;
-  topic: string;
-  publicationDate: string;
+  /** Title of the specific article, as the publisher shows it. */
+  title: string;
+  /** Date shown on the article. Omit when the page does not show one. */
+  updated?: string;
+  /** Must be the article itself, never the organization homepage. */
   url: string;
-};
-
-export type CauseLink = {
-  slug: string;
-  confidence: number;
 };
 
 export type ContentImage = {
@@ -28,13 +26,16 @@ export type VideoEmbed = {
 export type Symptom = {
   slug: string;
   name: string;
+  /** Search-result title, without the site name. Keep to 49 characters. */
+  metaTitle: string;
   questionTitle?: string;
   description: string;
   quickAnswer: string;
   aliases: string[];
   bodyArea: string;
   urgency: string;
-  commonCauses: CauseLink[];
+  /** Cause slugs, in the order a gardener should check them. */
+  commonCauses: string[];
   relatedSymptoms: string[];
   recommendedTools: string[];
   fieldCheck: string;
@@ -52,6 +53,8 @@ export type Symptom = {
 export type Cause = {
   slug: string;
   name: string;
+  /** Search-result title, without the site name. Keep to 49 characters. */
+  metaTitle: string;
   category: string;
   description: string;
   symptoms: string[];
@@ -66,6 +69,8 @@ export type Cause = {
 export type Solution = {
   slug: string;
   name: string;
+  /** Search-result title, without the site name. Keep to 49 characters. */
+  metaTitle: string;
   difficulty: string;
   time: string;
   cost: string;
@@ -80,6 +85,8 @@ export type Solution = {
 export type ToolEntry = {
   slug: string;
   name: string;
+  /** Search-result title, without the site name. Keep to 49 characters. */
+  metaTitle: string;
   category: string;
   typicalPrice: string;
   useCases: string[];
@@ -97,6 +104,8 @@ export type ToolEntry = {
 export type Plant = {
   slug: string;
   name: string;
+  /** Search-result title, without the site name. Keep to 49 characters. */
+  metaTitle: string;
   season: string;
   difficulty: string;
   commonProblems: string[];
@@ -132,6 +141,8 @@ export type CalculatorConfig =
 export type Calculator = {
   slug: string;
   name: string;
+  /** Search-result title, without the site name. Keep to 49 characters. */
+  metaTitle: string;
   description: string;
   relatedTools: string[];
   formulaLabel: string;
@@ -144,6 +155,8 @@ export type Calculator = {
 export type SystemEntry = {
   slug: string;
   name: string;
+  /** Search-result title, without the site name. Keep to 49 characters. */
+  metaTitle: string;
   summary: string;
   idealFor: string[];
   watchFor: string[];

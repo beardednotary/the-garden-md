@@ -12,7 +12,7 @@ export const seedStartingCrops: SeedStartingCrop[] = [
     slug: "tomatoes",
     name: "Tomatoes",
     plantSlug: "tomatoes",
-    indoorStart: { minWeeks: 6, maxWeeks: 8 },
+    indoorStart: { minWeeks: 5, maxWeeks: 6 },
     outdoor: { minWeeks: 1, maxWeeks: 2, direction: "after", method: "Transplant outdoors" },
     notes: "Frost-sensitive. Wait until nights stay reliably above 50°F before moving plants outside."
   },

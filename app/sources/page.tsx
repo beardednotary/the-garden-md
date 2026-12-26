@@ -1,10 +1,11 @@
 import { sources } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/pageMetadata";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Sources",
   description: "The university extension offices and research organizations cited throughout GardenMD.",
-  alternates: { canonical: "/sources" }
-};
+  path: "/sources"
+});
 
 export default function SourcesPage() {
   return (
@@ -13,11 +14,11 @@ export default function SourcesPage() {
       <div className="mt-8 space-y-4">
         {sources.map((source) => (
           <article key={source.id} className="border border-border bg-paper-light p-5 shadow-panel">
-            <h2 className="font-serif text-2xl text-green-dark">{source.organization}</h2>
-            <p className="mt-2">{source.topic}</p>
-            <p className="mt-1 text-sm text-muted">Publication date: {source.publicationDate}</p>
+            <h2 className="font-serif text-2xl text-green-dark">{source.title}</h2>
+            <p className="mt-2">{source.organization}</p>
+            {source.updated && <p className="mt-1 text-sm text-muted">Updated: {source.updated}</p>}
             <a href={source.url} className="mt-3 inline-block underline-offset-4 hover:underline">
-              Visit source
+              Read the article
             </a>
           </article>
         ))}

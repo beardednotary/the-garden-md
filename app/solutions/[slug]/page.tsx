@@ -5,7 +5,8 @@ import { FieldNote } from "@/components/FieldNote";
 import { SidebarPanel } from "@/components/SidebarPanel";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbSchema";
-import { getSolution, getTool, isDefined, siteUrl, solutions } from "@/lib/content";
+import { getSolution, getSource, getTool, isDefined, siteUrl, solutions } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/pageMetadata";
 
 export function generateStaticParams() {
   return solutions.map((entry) => ({ slug: entry.slug }));
@@ -15,7 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const solution = getSolution(slug);
   return solution
-    ? { title: solution.name, description: solution.summary, alternates: { canonical: `/solutions/${solution.slug}` } }
+    ? buildPageMetadata({
+        title: solution.metaTitle,
+        description: solution.summary,
+        path: `/solutions/${solution.slug}`,
+        type: "article"
+      })
     : {};
 }
 
@@ -28,6 +34,8 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
   }
 
   const relatedTools = solution.requiredTools.map((toolSlug) => getTool(toolSlug)).filter(isDefined);
+
+  const relatedSources = solution.sources.map((id) => getSource(id)).filter(isDefined);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -98,6 +106,18 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
                   <Link href={`/diagnose/${symptom}`} className="underline-offset-4 hover:underline">
                     {symptom.replaceAll("-", " ")}
                   </Link>
+                </li>
+              ))}
+            </ul>
+          </SidebarPanel>
+          <SidebarPanel title="Sources">
+            <ul className="space-y-3">
+              {relatedSources.map((source) => (
+                <li key={source.id}>
+                  <a href={source.url} className="font-semibold underline-offset-4 hover:underline">
+                    {source.title}
+                  </a>
+                  <p className="mt-1 text-sm text-muted">{source.organization}</p>
                 </li>
               ))}
             </ul>

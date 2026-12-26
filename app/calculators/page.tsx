@@ -1,12 +1,13 @@
 import { CardGrid } from "@/components/CardGrid";
 import { SectionHeading } from "@/components/SectionHeading";
 import { calculators } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/pageMetadata";
 
-export const metadata = {
-  title: "Calculators",
+export const metadata = buildPageMetadata({
+  title: "Garden Calculators: Soil, Mulch, Compost, Seeds",
   description: "Six calculators for soil, mulch, compost, containers, drip irrigation planning, and seed starting timing.",
-  alternates: { canonical: "/calculators" }
-};
+  path: "/calculators"
+});
 
 const materialSlugs = ["raised-bed-soil-calculator", "container-soil-calculator", "mulch-calculator", "compost-calculator"];
 const planningSlugs = ["drip-irrigation-planner", "seed-starting-calculator"];
@@ -18,6 +19,7 @@ export default function CalculatorsIndexPage() {
   return (
     <div className="mx-auto max-w-shell px-4 py-8 md:px-6">
       <SectionHeading
+        as="h1"
         eyebrow="Calculators"
         title="Planning tools worth bookmarking"
         description="Straight answers on quantities and timing before you buy materials or start seeds, without the guesswork."

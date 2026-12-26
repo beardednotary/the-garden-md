@@ -4,6 +4,7 @@ export const causes: Cause[] = [
   {
     slug: "underwatering",
     name: "Underwatering",
+    metaTitle: "Underwatered Plants: Signs and How to Confirm",
     category: "Water",
     description:
       "Underwatering leaves roots without enough moisture to keep foliage turgid, and it is often worse in containers, sandy soil, or hot, windy weather.",
@@ -16,11 +17,12 @@ export const causes: Cause[] = [
     ],
     fixes: ["correct-underwatering", "install-drip-irrigation", "mulch-a-garden-bed"],
     tools: ["soil-moisture-meters", "hose-timers", "drip-irrigation-kits"],
-    sources: ["src-pennstate-watering"]
+    sources: ["src-umd-wilting", "src-umd-drought-indoor", "src-umn-watering-vegetables"]
   },
   {
     slug: "overwatering",
     name: "Overwatering",
+    metaTitle: "Overwatered Plants: Signs and How to Confirm",
     category: "Water",
     description:
       "Overwatering keeps roots deprived of oxygen and often shows up as yellow leaves, drooping, and soil that stays wet too long.",
@@ -33,11 +35,12 @@ export const causes: Cause[] = [
     ],
     fixes: ["correct-overwatering", "improve-soil-drainage"],
     tools: ["soil-moisture-meters"],
-    sources: ["src-pennstate-watering"]
+    sources: ["src-umd-overwatered", "src-umd-wilting"]
   },
   {
     slug: "poor-drainage",
     name: "Poor drainage",
+    metaTitle: "Poor Soil Drainage: Signs and How to Test It",
     category: "Soil",
     description:
       "Poor drainage traps water around roots and can mimic disease, nutrient issues, or general decline.",
@@ -50,11 +53,12 @@ export const causes: Cause[] = [
     ],
     fixes: ["improve-soil-drainage", "install-drip-irrigation"],
     tools: ["raised-bed-tools", "soil-moisture-meters"],
-    sources: ["src-pennstate-watering"]
+    sources: ["src-umd-soil-drainage", "src-umd-wilting"]
   },
   {
     slug: "nitrogen-deficiency",
     name: "Nitrogen deficiency",
+    metaTitle: "Nitrogen Deficiency in Plants: Signs and Fixes",
     category: "Nutrient",
     description:
       "Nitrogen deficiency usually shows up first on older leaves, which turn pale or yellow while newer growth stays greener.",
@@ -67,7 +71,7 @@ export const causes: Cause[] = [
     ],
     fixes: ["test-garden-soil", "mulch-a-garden-bed"],
     tools: ["raised-bed-tools", "soil-test-kits"],
-    sources: ["src-umn-nutrients"],
+    sources: ["src-uc-nutrients", "src-umd-nutrient-vegetables"],
     image: {
       src: "/images/diagnose/yellow-leaves-1.jpg",
       alt: "Uniformly yellowish older citrus leaves next to greener new foliage, a sign of nitrogen deficiency",
@@ -78,6 +82,7 @@ export const causes: Cause[] = [
   {
     slug: "iron-deficiency",
     name: "Iron or manganese deficiency",
+    metaTitle: "Iron Deficiency: Yellow Leaves with Green Veins",
     category: "Nutrient",
     description:
       "Iron and manganese deficiency show up as yellowing between the leaf veins while the veins themselves stay green, usually on new growth first. High soil pH is the most common reason the plant can't take up iron or manganese that's already present in the soil.",
@@ -90,7 +95,7 @@ export const causes: Cause[] = [
     ],
     fixes: ["test-garden-soil"],
     tools: ["soil-test-kits"],
-    sources: ["src-umn-nutrients"],
+    sources: ["src-uc-nutrients", "src-umd-nutrient-vegetables"],
     image: {
       src: "/images/diagnose/yellow-leaves-2.jpg",
       alt: "Maple leaves with yellow tissue between still-green veins, a sign of iron or manganese deficiency",
@@ -101,6 +106,7 @@ export const causes: Cause[] = [
   {
     slug: "powdery-mildew",
     name: "Powdery mildew",
+    metaTitle: "Powdery Mildew: How to Identify and Fix It",
     category: "Disease",
     description:
       "Powdery mildew creates a white, dusty coating on leaves and spreads more easily where airflow is poor.",
@@ -111,9 +117,9 @@ export const causes: Cause[] = [
       "Check whether crowded growth is limiting airflow.",
       "Remove a leaf and compare symptoms across several plants."
     ],
-    fixes: ["improve-airflow", "protect-plants-with-netting", "spray-neem-oil"],
-    tools: ["bypass-pruners", "garden-netting", "neem-oil"],
-    sources: ["src-ucipm-powdery-mildew"],
+    fixes: ["improve-airflow", "spray-neem-oil"],
+    tools: ["bypass-pruners", "neem-oil"],
+    sources: ["src-uc-mildew-ornamentals", "src-uc-mildew-vegetables"],
     image: {
       src: "/images/diagnose/white-powder-on-leaves.jpg",
       alt: "Phlox leaves covered in white powdery mildew patches",
@@ -124,10 +130,11 @@ export const causes: Cause[] = [
   {
     slug: "aphids",
     name: "Aphids",
+    metaTitle: "Aphids on Plants: Signs, Damage and Fixes",
     category: "Pest",
     description:
       "Aphids cluster on tender growth, distort leaves, and leave sticky residue that can lead to more trouble later.",
-    symptoms: ["holes-in-leaves", "curling-leaves"],
+    symptoms: ["curling-leaves"],
     typicalPlants: ["roses", "peppers", "hydrangeas"],
     confirmationSteps: [
       "Inspect the undersides of new leaves and stems.",
@@ -135,12 +142,13 @@ export const causes: Cause[] = [
       "Check whether distorted growth is concentrated on soft new tissue."
     ],
     fixes: ["improve-airflow", "spray-neem-oil"],
-    tools: ["bypass-pruners", "garden-netting", "neem-oil"],
-    sources: ["src-ucipm-powdery-mildew"]
+    tools: ["bypass-pruners", "neem-oil"],
+    sources: ["src-uc-aphids", "src-umd-leaf-curling"]
   },
   {
     slug: "blossom-drop",
     name: "Blossom drop",
+    metaTitle: "Blossom Drop: Why Flowers Fall Before Fruiting",
     category: "Environment",
     description:
       "Flowers open and then drop before setting fruit, usually from temperature extremes, inconsistent watering during bloom, or weak pollination rather than a nutrient problem.",
@@ -153,11 +161,12 @@ export const causes: Cause[] = [
     ],
     fixes: ["improve-pollination-and-fruit-set"],
     tools: ["soil-moisture-meters"],
-    sources: ["src-pennstate-watering"]
+    sources: ["src-umd-fruit-set"]
   },
   {
     slug: "calcium-uptake-disruption",
     name: "Calcium uptake disruption",
+    metaTitle: "What Causes Blossom End Rot? Water and Calcium",
     category: "Water",
     description:
       "Blossom end rot is usually caused by inconsistent watering interrupting how calcium moves into developing fruit, not a true shortage of calcium in the soil.",
@@ -170,11 +179,12 @@ export const causes: Cause[] = [
     ],
     fixes: ["water-consistently-during-fruiting"],
     tools: ["soil-moisture-meters", "drip-irrigation-kits"],
-    sources: ["src-pennstate-watering", "src-umn-nutrients"]
+    sources: ["src-umd-blossom-end-rot", "src-umn-tomato-disorders"]
   },
   {
     slug: "leaf-scorch",
     name: "Leaf scorch",
+    metaTitle: "Leaf Scorch: Causes of Brown, Crispy Leaf Edges",
     category: "Environment",
     description:
       "Leaf scorch is tissue damage at the tips and edges of leaves from heat, wind, drought, or a buildup of fertilizer salts, and it does not reverse once it appears.",
@@ -187,11 +197,12 @@ export const causes: Cause[] = [
     ],
     fixes: ["reduce-leaf-scorch"],
     tools: ["soil-moisture-meters", "raised-bed-tools"],
-    sources: ["src-pennstate-watering"]
+    sources: ["src-umd-wilting", "src-umd-fertilizer-salt"]
   },
   {
     slug: "black-spot",
     name: "Black spot",
+    metaTitle: "Rose Black Spot: Signs, Causes and Spread",
     category: "Disease",
     description:
       "Black spot is a fungal disease, most familiar on roses, that causes dark spots with fringed edges surrounded by yellowing, and it spreads fastest when foliage stays wet.",
@@ -204,11 +215,12 @@ export const causes: Cause[] = [
     ],
     fixes: ["remove-and-treat-black-spot", "improve-airflow", "spray-neem-oil"],
     tools: ["bypass-pruners", "copper-fungicide", "neem-oil"],
-    sources: ["src-ucipm-powdery-mildew"]
+    sources: ["src-umd-black-spot", "src-uc-black-spot"]
   },
   {
     slug: "insufficient-light",
     name: "Insufficient light",
+    metaTitle: "Signs Your Plant Isn't Getting Enough Light",
     category: "Environment",
     description:
       "Without enough light, plants stretch toward the nearest light source, producing thin, pale, widely spaced growth instead of compact, sturdy stems.",
@@ -221,11 +233,12 @@ export const causes: Cause[] = [
     ],
     fixes: ["add-supplemental-light"],
     tools: ["grow-lights"],
-    sources: ["src-umd-seedlings"]
+    sources: ["src-umn-lighting", "src-umd-low-light"]
   },
   {
     slug: "low-humidity",
     name: "Low humidity",
+    metaTitle: "Low Humidity and Houseplants: Signs and Fixes",
     category: "Environment",
     description:
       "Tropical houseplants evolved in humid conditions, and dry indoor air, especially during heating season, causes crispy brown tips and edges that won't turn green again.",
@@ -238,11 +251,12 @@ export const causes: Cause[] = [
     ],
     fixes: ["increase-humidity"],
     tools: ["humidifier"],
-    sources: ["src-clemson-houseplants"]
+    sources: ["src-umd-temperature-humidity", "src-clemson-houseplant-disorders"]
   },
   {
     slug: "root-bound",
     name: "Root-bound",
+    metaTitle: "Root-Bound Plants: Signs and How to Check",
     category: "Soil",
     description:
       "A plant left in too small a pot for too long runs out of room, and the roots circle the inside of the container instead of growing outward, which stunts growth and makes the plant hard to water evenly.",
@@ -255,11 +269,12 @@ export const causes: Cause[] = [
     ],
     fixes: ["repot-a-root-bound-plant"],
     tools: [],
-    sources: ["src-clemson-houseplants"]
+    sources: ["src-umd-pot-bound", "src-clemson-repotting"]
   },
   {
     slug: "spider-mites",
     name: "Spider mites",
+    metaTitle: "Spider Mites on Plants: Signs and How to Confirm",
     category: "Pest",
     description:
       "Spider mites are tiny sap-feeding pests that thrive in warm, dry indoor air and cause fine light-colored stippling on leaves, sometimes with visible webbing in heavy infestations.",
@@ -272,11 +287,12 @@ export const causes: Cause[] = [
     ],
     fixes: ["treat-spider-mites"],
     tools: ["neem-oil"],
-    sources: ["src-ucipm-powdery-mildew"]
+    sources: ["src-uc-spider-mites", "src-umn-spider-mites"]
   },
   {
     slug: "fungus-gnats",
     name: "Fungus gnats",
+    metaTitle: "Fungus Gnats in Houseplants: Signs and Causes",
     category: "Pest",
     description:
       "Fungus gnats are small dark flies that breed in consistently moist potting soil. The adults are mostly a nuisance, but their larvae can damage fine roots on young or weak plants.",
@@ -289,11 +305,12 @@ export const causes: Cause[] = [
     ],
     fixes: ["control-fungus-gnats"],
     tools: ["sticky-traps"],
-    sources: ["src-clemson-houseplants"]
+    sources: ["src-uc-fungus-gnats", "src-umd-fungus-gnats"]
   },
   {
     slug: "mealybugs-or-scale",
     name: "Mealybugs or scale",
+    metaTitle: "Mealybugs vs. Scale: How to Tell Them Apart",
     category: "Pest",
     description:
       "Mealybugs show up as cottony white masses in leaf joints, and scale looks like small waxy brown bumps stuck to stems and leaves. Both feed on sap and leave a sticky residue behind.",
@@ -306,11 +323,12 @@ export const causes: Cause[] = [
     ],
     fixes: ["treat-mealybugs-and-scale"],
     tools: ["neem-oil"],
-    sources: ["src-ucipm-powdery-mildew"]
+    sources: ["src-uc-mealybugs", "src-uc-scales", "src-clemson-houseplant-insects"]
   },
   {
     slug: "temperature-stress",
     name: "Temperature stress or shock",
+    metaTitle: "Houseplant Temperature Stress: Signs and Causes",
     category: "Environment",
     description:
       "Cold drafts, heating vents, or a sudden change in location can cause a houseplant to drop leaves quickly, even when watering and light are otherwise fine.",
@@ -323,6 +341,6 @@ export const causes: Cause[] = [
     ],
     fixes: ["stabilize-temperature-and-location"],
     tools: [],
-    sources: ["src-clemson-houseplants"]
+    sources: ["src-umd-temperature-humidity", "src-clemson-houseplant-disorders"]
   }
 ];

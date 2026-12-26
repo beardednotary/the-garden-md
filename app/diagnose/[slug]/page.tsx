@@ -11,6 +11,7 @@ import { EmailCapture } from "@/components/EmailCapture";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { getLastModifiedDate } from "@/lib/lastModified";
 import { getCause, getSource, getSymptom, isDefined, siteUrl, symptoms, tools } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/pageMetadata";
 
 export function generateStaticParams() {
   return symptoms.map((entry) => ({ slug: entry.slug }));
@@ -24,13 +25,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return {};
   }
 
-  return {
-    title: symptom.name,
+  return buildPageMetadata({
+    title: symptom.metaTitle,
     description: symptom.description,
-    alternates: {
-      canonical: `/diagnose/${symptom.slug}`
-    }
-  };
+    path: `/diagnose/${symptom.slug}`,
+    type: "article"
+  });
 }
 
 export default async function SymptomPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -41,19 +41,12 @@ export default async function SymptomPage({ params }: { params: Promise<{ slug: 
     notFound();
   }
 
-  const likelyCauses = symptom.commonCauses
-    .map((entry) => {
-      const cause = getCause(entry.slug);
-      return cause ? { cause, confidence: entry.confidence } : null;
-    })
-    .filter(
-      (entry): entry is { cause: NonNullable<ReturnType<typeof getCause>>; confidence: number } => entry !== null
-    );
+  const likelyCauses = symptom.commonCauses.map((causeSlug) => getCause(causeSlug)).filter(isDefined);
 
   const relevantTools = tools.filter((entry) => symptom.recommendedTools.includes(entry.slug));
   const relatedSources = symptom.sources.map((id) => getSource(id)).filter(isDefined);
   const lastModified = getLastModifiedDate("data/symptoms.ts");
-  const reviewedDateLabel = lastModified.toLocaleDateString("en-US", {
+  const updatedDateLabel = lastModified.toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric"
@@ -97,13 +90,8 @@ export default async function SymptomPage({ params }: { params: Promise<{ slug: 
           <h1 className="mt-3 font-serif text-4xl text-green-dark md:text-5xl">{symptom.questionTitle ?? symptom.name}</h1>
           <p className="mt-4 text-lg text-muted">{symptom.quickAnswer}</p>
           <p className="mt-4 text-sm text-muted">
-            Last reviewed: {reviewedDateLabel} · Sources:{" "}
-            {relatedSources.map((source, index) => (
-              <span key={source.id}>
-                {index > 0 ? ", " : ""}
-                {source.organization}
-              </span>
-            ))}
+            Last updated: {updatedDateLabel} · Sources:{" "}
+            {[...new Set(relatedSources.map((source) => source.organization))].join(", ")}
           </p>
 
           {symptom.images && symptom.images.length > 0 && (
@@ -141,29 +129,28 @@ export default async function SymptomPage({ params }: { params: Promise<{ slug: 
             </ul>
           </section>
 
-          <section className="mt-10">
-            <SectionHeading eyebrow="Likely Causes" title="Most likely causes to check first" />
-            <div className="space-y-4">
-              {likelyCauses.map(({ cause, confidence }) => (
-                <article key={cause.slug} className="border border-border bg-paper-light p-5 shadow-panel">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
+          {likelyCauses.length > 0 && (
+            <section className="mt-10">
+              <SectionHeading eyebrow="Likely Causes" title="Most likely causes to check first" />
+              <div className="space-y-4">
+                {likelyCauses.map((cause) => (
+                  <article key={cause.slug} className="border border-border bg-paper-light p-5 shadow-panel">
                     <h2 className="font-serif text-2xl text-green-dark">
                       <Link href={`/causes/${cause.slug}`} className="underline-offset-4 hover:underline">
                         {cause.name}
                       </Link>
                     </h2>
-                    <span className="text-sm text-muted">Confidence: {confidence}%</span>
-                  </div>
-                  <p className="mt-3 text-[15px] leading-7">{cause.description}</p>
-                  <ul className="mt-4 space-y-2 text-[15px]">
-                    {cause.confirmationSteps.map((step) => (
-                      <li key={step}>{step}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </section>
+                    <p className="mt-3 text-[15px] leading-7">{cause.description}</p>
+                    <ul className="mt-4 space-y-2 text-[15px]">
+                      {cause.confirmationSteps.map((step) => (
+                        <li key={step}>{step}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section className="mt-10">
             <SectionHeading eyebrow="Sources" title="Reference material used on this page" />
@@ -171,10 +158,10 @@ export default async function SymptomPage({ params }: { params: Promise<{ slug: 
               {relatedSources.map((source) => (
                 <article key={source.id} className="border border-border bg-paper-light p-5 shadow-panel">
                   <h2 className="font-serif text-2xl text-green-dark">{source.organization}</h2>
-                  <p className="mt-2 text-[15px]">{source.topic}</p>
-                  <p className="mt-1 text-sm text-muted">Publication date: {source.publicationDate}</p>
+                  <p className="mt-2 text-[15px]">{source.title}</p>
+                  {source.updated && <p className="mt-1 text-sm text-muted">Updated: {source.updated}</p>}
                   <a href={source.url} className="mt-3 inline-block text-sm text-green-dark underline-offset-4 hover:underline">
-                    Visit source
+                    Read the article
                   </a>
                 </article>
               ))}
