@@ -659,5 +659,12 @@ export const sources: Source[] = [
     title: "Interactive Map: Average Date of Last Spring Freeze Across the United States",
     updated: "April 2025",
     url: "https://www.climate.gov/news-features/understanding-climate/interactive-map-average-date-last-spring-freeze-across-united"
+  },
+  {
+    id: "src-americanhort-nursery-stock",
+    organization: "AmericanHort",
+    title: "American Standard for Nursery Stock (ANSI Z60.2-2025)",
+    updated: "April 2025",
+    url: "https://americanhort.org/wp-content/uploads/2026/02/nursery-stock-standards.pdf"
   }
 ];

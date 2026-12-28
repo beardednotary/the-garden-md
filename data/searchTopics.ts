@@ -39,6 +39,7 @@ export const searchTopics: Array<{ title: string; href: string; keywords?: strin
   { title: "Vacation watering", href: "/systems/container-watering-system#vacation-watering", keywords: "holiday away travel" },
   { title: "Mel's Mix recipe", href: "/calculators/raised-bed-soil-calculator#mels-mix", keywords: "square foot gardening peat vermiculite coir" },
   { title: "Raised bed soil mixes", href: "/calculators/raised-bed-soil-calculator#soil-mixes", keywords: "topsoil fill cubic yards" },
+  { title: "Nursery pot sizes", href: "/calculators/container-soil-calculator#nursery-pot-sizes", keywords: "trade gallon container class 1 gallon pot 3 gallon pot 5 gallon pot" },
   { title: "Pot size for vegetables", href: "/calculators/container-soil-calculator#pot-size-by-vegetable", keywords: "container gallon liters litres planter" },
   { title: "How much compost to use", href: "/calculators/compost-calculator#how-much-compost", keywords: "lawn top dressing amend soil" },
   { title: "Drip irrigation run time", href: "/calculators/drip-irrigation-planner#run-time", keywords: "how long gallons per hour" },

@@ -1,4 +1,4 @@
-import { pottingMixBags, vegetablePotSizes } from "@/data/containerSizes";
+import { nurseryPots, pottingMixBags, vegetablePotSizes } from "@/data/containerSizes";
 import {
   bagsNeeded,
   CUBIC_FEET_PER_YARD,
@@ -37,6 +37,10 @@ const exampleDrip = planDrip({
   inchesPerWeek: 1,
   daysPerWeek: 3
 });
+
+/** A nursery pot's smallest and largest volume, from cubic inches to another unit. */
+const potRange = (min: number, max: number, perCubicFoot: number, digits?: number) =>
+  `${show((min / 1728) * perCubicFoot, digits)} to ${show((max / 1728) * perCubicFoot, digits)}`;
 
 const gallons = (count: number) => (count === 0.5 ? "Half a gallon" : `${count} gallons`);
 
@@ -181,6 +185,24 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
         })
       },
       note: "This is for a round pot that's as deep as it is wide, with a base three-quarters as wide as the top, filled to an inch below the rim. Pots vary a lot, so measure yours for a closer answer."
+    },
+    {
+      id: "nursery-pot-sizes",
+      eyebrow: "Nursery Pots",
+      title: "What a 1, 3, or 5 gallon nursery pot really holds",
+      paragraphs: [
+        "The number on a nursery pot is a size class. The industry standard allows a range for each one, so a #1 pot, often called a 1 gallon, can hold as little as two-thirds of a gallon."
+      ],
+      table: {
+        headers: ["Pot", "Liters", "Gallons", "Quarts to fill it"],
+        rows: nurseryPots.map(({ name, min, max }) => [
+          name,
+          potRange(min, max, LITERS_PER_CUBIC_FOOT),
+          potRange(min, max, GALLONS_PER_CUBIC_FOOT, 1),
+          potRange(min, max, DRY_QUARTS_PER_CUBIC_FOOT)
+        ])
+      },
+      note: "Measure a nursery pot before you reuse it for vegetables. A pepper needs 5 gallons, and a #5 pot can be as small as 3.4. A T after the number, as in #5T, means the pot holds the full amount."
     },
     {
       id: "pot-size-by-vegetable",

@@ -39,7 +39,7 @@ export const calculators: Calculator[] = [
     relatedTools: ["raised-bed-tools"],
     formulaLabel: "round pots: 3.14 x depth / 3 x (R x R + R x r + r x r), where R and r are half the top and base widths",
     config: { kind: "container" },
-    sources: ["src-umd-containers", "src-ncsu-containers", "src-umd-repotting"],
+    sources: ["src-umd-containers", "src-ncsu-containers", "src-umd-repotting", "src-americanhort-nursery-stock"],
     relatedContent: [
       { href: "/systems/container-watering-system", label: "How to water potted plants" },
       { href: "/diagnose/soil-staying-wet", label: "What to do when soil stays wet" }
